@@ -1,0 +1,17 @@
+/target
+/target-*/
+/lanes/
+/.reaped/
+**/*.rs.bk
+.env
+.env.*
+/regressions/*
+CLAUDE.md
+AGENTS.md
+.design/
+PROJECT.toml
+*.safetensors
+*.gguf
+*.cow
+__pycache__/
+*.egg-info/

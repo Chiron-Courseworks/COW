@@ -1,0 +1,22 @@
+[package]
+name = "cow"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+homepage.workspace = true
+publish.workspace = true
+readme = "../../README.md"
+keywords = ["compression", "safetensors", "model-weights", "lossless", "deduplication"]
+categories = ["compression", "science"]
+description = "Library for lossless compression of model weight files."
+
+[dependencies]
+blake3 = { version = "1", features = ["rayon"] }
+rayon = "1"
+serde_json = "1"
+memmap2 = "0.9"
+libc = "0.2"
+
+[dev-dependencies]
+tempfile = "3"
