@@ -1,13 +1,4 @@
-<div align="center">
-<pre>
- ██████╗ ██████╗ ██╗    ██╗
-██╔════╝██╔═══██╗██║    ██║
-██║     ██║   ██║██║ █╗ ██║
-██║     ██║   ██║██║███╗██║
-╚██████╗╚██████╔╝╚███╔███╔╝
- ╚═════╝ ╚═════╝  ╚══╝╚══╝ 
-</pre>
-</div>
+<p align="center"><img src="../assets/cow-banner.svg" alt="COW" width="318"></p>
 
 <div align="center">
 
@@ -26,6 +17,7 @@
 </div>
 
 <a id="introduction"></a>
+
 ## Johdanto
 
 Mallipainotiedostot ovat suuria, ja kone, jolla on useita tarkistuspisteitä, hienosäätöjä
@@ -47,12 +39,13 @@ tallennustilaan ja palauttaa ne **tavu tavulta**.
   ladata painot suoraan GPU-muistiin kirjoittamatta ensin purettua kopiota levylle.
 
 <a id="highlights"></a>
+
 ## Pääominaisuudet
 
 - Identtisten tensorien täsmällinen deduplikointi tiedostojen, tarkistuspisteiden ja mallien välillä.
 - Tietotyyppitietoinen tasoihin jako tavuittain ja entropiakoodaus (rANS) BF16-, F16-, F32- ja
   muille usean tavun tietotyypeille; kontekstimallinnettu koodaus BF16-matriiseille.
-- Toimii kaikille tiedostoille: safetensors-tiedostot jaetaan tensoreittain, kaikki muu (GGUF,
+- Toimii minkä tahansa tiedoston kanssa: safetensors-tiedostot jaetaan tensoreittain, kaikki muu (GGUF,
   JSON, tokenisoijat, teksti) tallennetaan yhtenä segmenttinä.
 - Kokonaiset hakemistopuut, symbolisten linkkien ja oikeuksien kanssa, esimerkiksi Hugging Facen
   välimuistin rakenne.
@@ -62,6 +55,7 @@ tallennustilaan ja palauttaa ne **tavu tavulta**.
 - vLLM:n latausmuotolisäosa (`--load-format cow`), joka perustuu suoratoistopolkuun.
 
 <a id="quick-start"></a>
+
 ## Pikaopas
 
 ```bash
@@ -90,12 +84,13 @@ itse, kun olet tyytyväinen tallennustilaan, tai käytä `tree-release`-komentoa
 kopiolle poistaaksesi sen uudelleen sen jälkeen, kun se on tarkistettu tallennustilaa vasten.
 
 <a id="install"></a>
+
 ## Asennus
 
 Vaatii vakaan Rust-työkaluketjun.
 
 ```bash
-git clone <repository-url> cow && cd cow
+git clone https://github.com/mdmurphy822/COW cow && cd cow
 cargo build --release                     # target/release/cowctl
 cargo install --path crates/cow --bin cowctl
 ```
@@ -111,6 +106,7 @@ pip install ./python
 Katso [Suoraan GPU:lle](../direct-to-gpu.md), jos haluat asentaa lisäosan ilman pipiä.
 
 <a id="command-line"></a>
+
 ## Komentorivi
 
 `cowctl <store-dir> <command> <args...>`
@@ -132,6 +128,7 @@ Poistumiskoodit: 0 onnistui, 1 virhe, 3 hylätty, 4 ei tallennettu. Täysi viite
 [docs/cli.md](../cli.md).
 
 <a id="library"></a>
+
 ## Kirjasto
 
 ```rust
@@ -152,6 +149,7 @@ vastaavat toiminnot kokonaisille puille, varmennetun suoratoiston (`stream_tree_
 [docs/library.md](../library.md).
 
 <a id="direct-to-gpu"></a>
+
 ## Suoraan GPU:lle
 
 Päättelymoottori lukee painotiedostot yleensä levyltä, mikä tarkoittaa, että pakattu
@@ -171,14 +169,15 @@ Vaiheittainen ohje, Rust-ohje muille moottoreille ja vianmääritystaulukko ovat
 tiedostossa [docs/direct-to-gpu.md](../direct-to-gpu.md).
 
 <a id="how-it-works"></a>
+
 ## Miten se toimii
 
 1. **Segmentointi.** Safetensors-tiedosto jaetaan otsakkeeseen, jokaiseen tensoriin sekä
    täytteeseen ja loppuun jääviin tavuihin. Yli 16 MiB:n tensorit leikataan paloiksi
    rivirajoilta. Tiedosto, joka ei ole safetensors, on yksi tyypitön segmentti.
-2. **Täsmällinen dedup.** Jokaisesta segmentistä lasketaan BLAKE3-tiiviste. Segmenttiä, joka on
-   jo tallennustilassa (samat tavut, sama tietotyyppi), ei kirjoiteta uudelleen, ei tiedostojen
-   eikä puiden välillä.
+2. **Täsmällinen dedup.** Jokaisesta segmentistä lasketaan BLAKE3-tiiviste. Segmentti, joka on
+   jo tallennustilassa (samat tavut, sama tietotyyppi), kirjoitetaan vain kerran, vaikka se esiintyisi useassa
+   tiedostossa tai puussa.
 3. **Tasoihin jako.** Usean tavun tietotyypit jaetaan tavutasoihin, jotta
    matalan entropian kentät (BF16- ja F32-eksponentit) erotetaan kohinaisista
    mantissabiteistä.
@@ -191,6 +190,7 @@ tiedostossa [docs/direct-to-gpu.md](../direct-to-gpu.md).
    tiedosto verrataan sen koko tiedoston BLAKE3-tiivisteeseen. Lisätiedot: [docs/format.md](../format.md).
 
 <a id="benchmarks"></a>
+
 ## Suorituskykytestit
 
 Säästöt riippuvat sisällöstä. Tyypilliset häviöttömät tulokset tietotyypeittäin: BF16-painot säästävät
@@ -201,6 +201,7 @@ noin 29 % kokonaisuudessaan. Menetelmä, huomautukset ja toistokomennot:
 [docs/benchmarks.md](../benchmarks.md).
 
 <a id="safety-model"></a>
+
 ## Turvallisuusmalli
 
 - Lähteet avataan vain luku -tilassa sisäänluvun aikana.
@@ -216,6 +217,7 @@ noin 29 % kokonaisuudessaan. Menetelmä, huomautukset ja toistokomennot:
 - Verkkoyhteyttä ei ole, eikä mitään ladata automaattisesti.
 
 <a id="documentation"></a>
+
 ## Dokumentaatio
 
 | Dokumentti | Sisältö |
@@ -228,6 +230,7 @@ noin 29 % kokonaisuudessaan. Menetelmä, huomautukset ja toistokomennot:
 | [docs/languages.md](../languages.md) | käännökset |
 
 <a id="contributing"></a>
+
 ## Osallistuminen
 
 Ongelmailmoitukset (issues) ja vetopyynnöt (pull requests) ovat tervetulleita. Pidä muutokset pieninä ja
@@ -236,6 +239,7 @@ kohdennettuina, lisää testejä, jotka käyttävät vain synteettistä dataa, j
 testeihin, ongelmailmoituksiin tai vetopyyntöihin.
 
 <a id="license"></a>
+
 ## Lisenssi
 
 Kaksoislisensoitu: AGPL-3.0-only tai kaupallinen lisenssi (katso

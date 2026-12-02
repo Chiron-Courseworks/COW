@@ -1,0 +1,249 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 318 168" width="318" height="168" role="img" aria-label="COW">
+<title>COW</title>
+<style>
+.f{fill:#1f2328} .s{fill:none;stroke:#1f2328;stroke-width:1.6;stroke-linecap:square;stroke-linejoin:miter}
+@media (prefers-color-scheme: dark){.f{fill:#e6edf3} .s{stroke:#e6edf3}}
+</style>
+<rect class="f" x="34" y="24" width="10" height="20"/>
+<rect class="f" x="44" y="24" width="10" height="20"/>
+<rect class="f" x="54" y="24" width="10" height="20"/>
+<rect class="f" x="64" y="24" width="10" height="20"/>
+<rect class="f" x="74" y="24" width="10" height="20"/>
+<rect class="f" x="84" y="24" width="10" height="20"/>
+<path class="s" d="M94 32.0L101.0 32.0"/>
+<path class="s" d="M101.0 32.0L101.0 44"/>
+<path class="s" d="M94 36.0L97.0 36.0"/>
+<path class="s" d="M97.0 36.0L97.0 44"/>
+<rect class="f" x="114" y="24" width="10" height="20"/>
+<rect class="f" x="124" y="24" width="10" height="20"/>
+<rect class="f" x="134" y="24" width="10" height="20"/>
+<rect class="f" x="144" y="24" width="10" height="20"/>
+<rect class="f" x="154" y="24" width="10" height="20"/>
+<rect class="f" x="164" y="24" width="10" height="20"/>
+<path class="s" d="M174 32.0L181.0 32.0"/>
+<path class="s" d="M181.0 32.0L181.0 44"/>
+<path class="s" d="M174 36.0L177.0 36.0"/>
+<path class="s" d="M177.0 36.0L177.0 44"/>
+<rect class="f" x="194" y="24" width="10" height="20"/>
+<rect class="f" x="204" y="24" width="10" height="20"/>
+<path class="s" d="M214 32.0L221.0 32.0"/>
+<path class="s" d="M221.0 32.0L221.0 44"/>
+<path class="s" d="M214 36.0L217.0 36.0"/>
+<path class="s" d="M217.0 36.0L217.0 44"/>
+<rect class="f" x="264" y="24" width="10" height="20"/>
+<rect class="f" x="274" y="24" width="10" height="20"/>
+<path class="s" d="M284 32.0L291.0 32.0"/>
+<path class="s" d="M291.0 32.0L291.0 44"/>
+<path class="s" d="M284 36.0L287.0 36.0"/>
+<path class="s" d="M287.0 36.0L287.0 44"/>
+<rect class="f" x="24" y="44" width="10" height="20"/>
+<rect class="f" x="34" y="44" width="10" height="20"/>
+<path class="s" d="M47.0 64L47.0 52.0"/>
+<path class="s" d="M47.0 52.0L54 52.0"/>
+<path class="s" d="M51.0 64L51.0 56.0"/>
+<path class="s" d="M51.0 56.0L54 56.0"/>
+<path class="s" d="M54 52.0L64 52.0"/>
+<path class="s" d="M54 56.0L64 56.0"/>
+<path class="s" d="M64 52.0L74 52.0"/>
+<path class="s" d="M64 56.0L74 56.0"/>
+<path class="s" d="M74 52.0L84 52.0"/>
+<path class="s" d="M74 56.0L84 56.0"/>
+<path class="s" d="M84 52.0L94 52.0"/>
+<path class="s" d="M84 56.0L94 56.0"/>
+<path class="s" d="M94 56.0L101.0 56.0"/>
+<path class="s" d="M101.0 56.0L101.0 44"/>
+<path class="s" d="M94 52.0L97.0 52.0"/>
+<path class="s" d="M97.0 52.0L97.0 44"/>
+<rect class="f" x="104" y="44" width="10" height="20"/>
+<rect class="f" x="114" y="44" width="10" height="20"/>
+<path class="s" d="M127.0 64L127.0 52.0"/>
+<path class="s" d="M127.0 52.0L134 52.0"/>
+<path class="s" d="M131.0 64L131.0 56.0"/>
+<path class="s" d="M131.0 56.0L134 56.0"/>
+<path class="s" d="M134 52.0L144 52.0"/>
+<path class="s" d="M134 56.0L144 56.0"/>
+<path class="s" d="M144 52.0L154 52.0"/>
+<path class="s" d="M144 56.0L154 56.0"/>
+<path class="s" d="M154 52.0L164 52.0"/>
+<path class="s" d="M154 56.0L164 56.0"/>
+<rect class="f" x="164" y="44" width="10" height="20"/>
+<rect class="f" x="174" y="44" width="10" height="20"/>
+<path class="s" d="M184 52.0L191.0 52.0"/>
+<path class="s" d="M191.0 52.0L191.0 64"/>
+<path class="s" d="M184 56.0L187.0 56.0"/>
+<path class="s" d="M187.0 56.0L187.0 64"/>
+<rect class="f" x="194" y="44" width="10" height="20"/>
+<rect class="f" x="204" y="44" width="10" height="20"/>
+<path class="s" d="M217.0 44L217.0 64"/>
+<path class="s" d="M221.0 44L221.0 64"/>
+<rect class="f" x="264" y="44" width="10" height="20"/>
+<rect class="f" x="274" y="44" width="10" height="20"/>
+<path class="s" d="M287.0 44L287.0 64"/>
+<path class="s" d="M291.0 44L291.0 64"/>
+<rect class="f" x="24" y="64" width="10" height="20"/>
+<rect class="f" x="34" y="64" width="10" height="20"/>
+<path class="s" d="M47.0 64L47.0 84"/>
+<path class="s" d="M51.0 64L51.0 84"/>
+<rect class="f" x="104" y="64" width="10" height="20"/>
+<rect class="f" x="114" y="64" width="10" height="20"/>
+<path class="s" d="M127.0 64L127.0 84"/>
+<path class="s" d="M131.0 64L131.0 84"/>
+<rect class="f" x="164" y="64" width="10" height="20"/>
+<rect class="f" x="174" y="64" width="10" height="20"/>
+<path class="s" d="M187.0 64L187.0 84"/>
+<path class="s" d="M191.0 64L191.0 84"/>
+<rect class="f" x="194" y="64" width="10" height="20"/>
+<rect class="f" x="204" y="64" width="10" height="20"/>
+<path class="s" d="M217.0 64L217.0 84"/>
+<path class="s" d="M221.0 64L221.0 84"/>
+<rect class="f" x="234" y="64" width="10" height="20"/>
+<path class="s" d="M244 72.0L251.0 72.0"/>
+<path class="s" d="M251.0 72.0L251.0 84"/>
+<path class="s" d="M244 76.0L247.0 76.0"/>
+<path class="s" d="M247.0 76.0L247.0 84"/>
+<rect class="f" x="264" y="64" width="10" height="20"/>
+<rect class="f" x="274" y="64" width="10" height="20"/>
+<path class="s" d="M287.0 64L287.0 84"/>
+<path class="s" d="M291.0 64L291.0 84"/>
+<rect class="f" x="24" y="84" width="10" height="20"/>
+<rect class="f" x="34" y="84" width="10" height="20"/>
+<path class="s" d="M47.0 84L47.0 104"/>
+<path class="s" d="M51.0 84L51.0 104"/>
+<rect class="f" x="104" y="84" width="10" height="20"/>
+<rect class="f" x="114" y="84" width="10" height="20"/>
+<path class="s" d="M127.0 84L127.0 104"/>
+<path class="s" d="M131.0 84L131.0 104"/>
+<rect class="f" x="164" y="84" width="10" height="20"/>
+<rect class="f" x="174" y="84" width="10" height="20"/>
+<path class="s" d="M187.0 84L187.0 104"/>
+<path class="s" d="M191.0 84L191.0 104"/>
+<rect class="f" x="194" y="84" width="10" height="20"/>
+<rect class="f" x="204" y="84" width="10" height="20"/>
+<path class="s" d="M217.0 84L217.0 104"/>
+<path class="s" d="M221.0 84L221.0 104"/>
+<rect class="f" x="224" y="84" width="10" height="20"/>
+<rect class="f" x="234" y="84" width="10" height="20"/>
+<rect class="f" x="244" y="84" width="10" height="20"/>
+<path class="s" d="M254 92.0L261.0 92.0"/>
+<path class="s" d="M261.0 92.0L261.0 104"/>
+<path class="s" d="M254 96.0L257.0 96.0"/>
+<path class="s" d="M257.0 96.0L257.0 104"/>
+<rect class="f" x="264" y="84" width="10" height="20"/>
+<rect class="f" x="274" y="84" width="10" height="20"/>
+<path class="s" d="M287.0 84L287.0 104"/>
+<path class="s" d="M291.0 84L291.0 104"/>
+<path class="s" d="M27.0 104L27.0 116.0"/>
+<path class="s" d="M27.0 116.0L34 116.0"/>
+<path class="s" d="M31.0 104L31.0 112.0"/>
+<path class="s" d="M31.0 112.0L34 112.0"/>
+<rect class="f" x="34" y="104" width="10" height="20"/>
+<rect class="f" x="44" y="104" width="10" height="20"/>
+<rect class="f" x="54" y="104" width="10" height="20"/>
+<rect class="f" x="64" y="104" width="10" height="20"/>
+<rect class="f" x="74" y="104" width="10" height="20"/>
+<rect class="f" x="84" y="104" width="10" height="20"/>
+<path class="s" d="M94 112.0L101.0 112.0"/>
+<path class="s" d="M101.0 112.0L101.0 124"/>
+<path class="s" d="M94 116.0L97.0 116.0"/>
+<path class="s" d="M97.0 116.0L97.0 124"/>
+<path class="s" d="M107.0 104L107.0 116.0"/>
+<path class="s" d="M107.0 116.0L114 116.0"/>
+<path class="s" d="M111.0 104L111.0 112.0"/>
+<path class="s" d="M111.0 112.0L114 112.0"/>
+<rect class="f" x="114" y="104" width="10" height="20"/>
+<rect class="f" x="124" y="104" width="10" height="20"/>
+<rect class="f" x="134" y="104" width="10" height="20"/>
+<rect class="f" x="144" y="104" width="10" height="20"/>
+<rect class="f" x="154" y="104" width="10" height="20"/>
+<rect class="f" x="164" y="104" width="10" height="20"/>
+<path class="s" d="M177.0 124L177.0 112.0"/>
+<path class="s" d="M177.0 112.0L184 112.0"/>
+<path class="s" d="M181.0 124L181.0 116.0"/>
+<path class="s" d="M181.0 116.0L184 116.0"/>
+<path class="s" d="M184 116.0L191.0 116.0"/>
+<path class="s" d="M191.0 116.0L191.0 104"/>
+<path class="s" d="M184 112.0L187.0 112.0"/>
+<path class="s" d="M187.0 112.0L187.0 104"/>
+<path class="s" d="M197.0 104L197.0 116.0"/>
+<path class="s" d="M197.0 116.0L204 116.0"/>
+<path class="s" d="M201.0 104L201.0 112.0"/>
+<path class="s" d="M201.0 112.0L204 112.0"/>
+<rect class="f" x="204" y="104" width="10" height="20"/>
+<rect class="f" x="214" y="104" width="10" height="20"/>
+<rect class="f" x="224" y="104" width="10" height="20"/>
+<path class="s" d="M237.0 124L237.0 112.0"/>
+<path class="s" d="M237.0 112.0L244 112.0"/>
+<path class="s" d="M241.0 124L241.0 116.0"/>
+<path class="s" d="M241.0 116.0L244 116.0"/>
+<rect class="f" x="244" y="104" width="10" height="20"/>
+<rect class="f" x="254" y="104" width="10" height="20"/>
+<rect class="f" x="264" y="104" width="10" height="20"/>
+<path class="s" d="M277.0 124L277.0 112.0"/>
+<path class="s" d="M277.0 112.0L284 112.0"/>
+<path class="s" d="M281.0 124L281.0 116.0"/>
+<path class="s" d="M281.0 116.0L284 116.0"/>
+<path class="s" d="M284 116.0L291.0 116.0"/>
+<path class="s" d="M291.0 116.0L291.0 104"/>
+<path class="s" d="M284 112.0L287.0 112.0"/>
+<path class="s" d="M287.0 112.0L287.0 104"/>
+<path class="s" d="M37.0 124L37.0 136.0"/>
+<path class="s" d="M37.0 136.0L44 136.0"/>
+<path class="s" d="M41.0 124L41.0 132.0"/>
+<path class="s" d="M41.0 132.0L44 132.0"/>
+<path class="s" d="M44 132.0L54 132.0"/>
+<path class="s" d="M44 136.0L54 136.0"/>
+<path class="s" d="M54 132.0L64 132.0"/>
+<path class="s" d="M54 136.0L64 136.0"/>
+<path class="s" d="M64 132.0L74 132.0"/>
+<path class="s" d="M64 136.0L74 136.0"/>
+<path class="s" d="M74 132.0L84 132.0"/>
+<path class="s" d="M74 136.0L84 136.0"/>
+<path class="s" d="M84 132.0L94 132.0"/>
+<path class="s" d="M84 136.0L94 136.0"/>
+<path class="s" d="M94 136.0L101.0 136.0"/>
+<path class="s" d="M101.0 136.0L101.0 124"/>
+<path class="s" d="M94 132.0L97.0 132.0"/>
+<path class="s" d="M97.0 132.0L97.0 124"/>
+<path class="s" d="M117.0 124L117.0 136.0"/>
+<path class="s" d="M117.0 136.0L124 136.0"/>
+<path class="s" d="M121.0 124L121.0 132.0"/>
+<path class="s" d="M121.0 132.0L124 132.0"/>
+<path class="s" d="M124 132.0L134 132.0"/>
+<path class="s" d="M124 136.0L134 136.0"/>
+<path class="s" d="M134 132.0L144 132.0"/>
+<path class="s" d="M134 136.0L144 136.0"/>
+<path class="s" d="M144 132.0L154 132.0"/>
+<path class="s" d="M144 136.0L154 136.0"/>
+<path class="s" d="M154 132.0L164 132.0"/>
+<path class="s" d="M154 136.0L164 136.0"/>
+<path class="s" d="M164 132.0L174 132.0"/>
+<path class="s" d="M164 136.0L174 136.0"/>
+<path class="s" d="M174 136.0L181.0 136.0"/>
+<path class="s" d="M181.0 136.0L181.0 124"/>
+<path class="s" d="M174 132.0L177.0 132.0"/>
+<path class="s" d="M177.0 132.0L177.0 124"/>
+<path class="s" d="M207.0 124L207.0 136.0"/>
+<path class="s" d="M207.0 136.0L214 136.0"/>
+<path class="s" d="M211.0 124L211.0 132.0"/>
+<path class="s" d="M211.0 132.0L214 132.0"/>
+<path class="s" d="M214 132.0L224 132.0"/>
+<path class="s" d="M214 136.0L224 136.0"/>
+<path class="s" d="M224 132.0L234 132.0"/>
+<path class="s" d="M224 136.0L234 136.0"/>
+<path class="s" d="M234 136.0L241.0 136.0"/>
+<path class="s" d="M241.0 136.0L241.0 124"/>
+<path class="s" d="M234 132.0L237.0 132.0"/>
+<path class="s" d="M237.0 132.0L237.0 124"/>
+<path class="s" d="M247.0 124L247.0 136.0"/>
+<path class="s" d="M247.0 136.0L254 136.0"/>
+<path class="s" d="M251.0 124L251.0 132.0"/>
+<path class="s" d="M251.0 132.0L254 132.0"/>
+<path class="s" d="M254 132.0L264 132.0"/>
+<path class="s" d="M254 136.0L264 136.0"/>
+<path class="s" d="M264 132.0L274 132.0"/>
+<path class="s" d="M264 136.0L274 136.0"/>
+<path class="s" d="M274 136.0L281.0 136.0"/>
+<path class="s" d="M281.0 136.0L281.0 124"/>
+<path class="s" d="M274 132.0L277.0 132.0"/>
+<path class="s" d="M277.0 132.0L277.0 124"/>
+</svg>

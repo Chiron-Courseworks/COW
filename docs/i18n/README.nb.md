@@ -1,13 +1,4 @@
-<div align="center">
-<pre>
- ██████╗ ██████╗ ██╗    ██╗
-██╔════╝██╔═══██╗██║    ██║
-██║     ██║   ██║██║ █╗ ██║
-██║     ██║   ██║██║███╗██║
-╚██████╗╚██████╔╝╚███╔███╔╝
- ╚═════╝ ╚═════╝  ╚══╝╚══╝ 
-</pre>
-</div>
+<p align="center"><img src="../assets/cow-banner.svg" alt="COW" width="318"></p>
 
 <div align="center">
 
@@ -26,6 +17,7 @@
 </div>
 
 <a id="introduction"></a>
+
 ## Introduksjon
 
 Vektfiler for modeller er store, og en maskin som lagrer flere checkpoints, finjusterte
@@ -47,6 +39,7 @@ og gir dem tilbake **byte for byte**.
   vekter direkte inn i GPU-minnet uten først å skrive en utpakket kopi til disk.
 
 <a id="highlights"></a>
+
 ## Høydepunkter
 
 - Eksakt deduplisering av identiske tensorer på tvers av filer, checkpoints og modeller.
@@ -62,6 +55,7 @@ og gir dem tilbake **byte for byte**.
 - Et vLLM-programtillegg for lastformat (`--load-format cow`) bygget på strømmeveien.
 
 <a id="quick-start"></a>
+
 ## Hurtigstart
 
 ```bash
@@ -90,12 +84,13 @@ du er fornøyd med lageret, eller bruk `tree-release` på en utpakket kopi for �
 igjen etter at den er kontrollert mot lageret.
 
 <a id="install"></a>
+
 ## Installasjon
 
 Krever en stabil Rust-verktøykjede.
 
 ```bash
-git clone <repository-url> cow && cd cow
+git clone https://github.com/mdmurphy822/COW cow && cd cow
 cargo build --release                     # target/release/cowctl
 cargo install --path crates/cow --bin cowctl
 ```
@@ -112,6 +107,7 @@ pip install ./python
 Se [Direkte til GPU](../direct-to-gpu.md) for å installere programtillegget uten pip.
 
 <a id="command-line"></a>
+
 ## Kommandolinje
 
 `cowctl <store-dir> <command> <args...>`
@@ -133,6 +129,7 @@ Avslutningskoder: 0 vellykket, 1 feil, 3 avvist, 4 ikke lagret. Full referanse:
 [docs/cli.md](../cli.md).
 
 <a id="library"></a>
+
 ## Bibliotek
 
 ```rust
@@ -152,6 +149,7 @@ funksjoner for hele trær, verifisert strømming (`stream_tree_file`, `stream_sa
 oppdagelse kun fra headeren (`safetensors_header`). Se [docs/library.md](../library.md).
 
 <a id="direct-to-gpu"></a>
+
 ## Direkte til GPU
 
 En inferensmotor leser vanligvis vektfiler fra disk, noe som betyr at det komprimerte lageret
@@ -171,14 +169,15 @@ Trinn-for-trinn-oppskriften, Rust-oppskriften for andre motorer og en feilsøkin
 finnes i [docs/direct-to-gpu.md](../direct-to-gpu.md).
 
 <a id="how-it-works"></a>
+
 ## Slik fungerer det
 
 1. **Segmentering.** En safetensors-fil deles i headeren, hver tensor og eventuelle
    utfyllings- eller avsluttende byte. Tensorer større enn 16 MiB deles i biter på
    radgrenser. En fil som ikke er safetensors, er ett enkelt utypet segment.
 2. **Eksakt deduplisering.** Hvert segment hashes med BLAKE3. Et segment som allerede finnes
-   i lageret (samme byte, samme dtype), skrives ikke på nytt, verken på tvers av filer eller
-   på tvers av trær.
+   i lageret (samme byte, samme dtype), skrives bare én gang, selv om det forekommer i flere
+   filer eller trær.
 3. **Deling i plan.** Flerbyte-dtype deles i byteplan slik at felt med lav entropi
    (BF16- og F32-eksponenter) skilles fra støyende mantissebiter.
 4. **Entropikoding.** Planene kodes med en firefelts rANS-koder med statisk tabell eller
@@ -190,6 +189,7 @@ finnes i [docs/direct-to-gpu.md](../direct-to-gpu.md).
    [docs/format.md](../format.md).
 
 <a id="benchmarks"></a>
+
 ## Ytelsestester
 
 Besparelsen avhenger av innholdet. Typiske tapsfrie resultater per dtype: BF16-vekter sparer
@@ -200,6 +200,7 @@ gang. En blandet samling på flere hundre GB der mange modeller deler tensorer, 
 [docs/benchmarks.md](../benchmarks.md).
 
 <a id="safety-model"></a>
+
 ## Sikkerhetsmodell
 
 - Kilder åpnes skrivebeskyttet under innlesing.
@@ -215,6 +216,7 @@ gang. En blandet samling på flere hundre GB der mange modeller deler tensorer, 
 - Det finnes ingen nettverkstilgang og ingen automatisk nedlasting av noe.
 
 <a id="documentation"></a>
+
 ## Dokumentasjon
 
 | Dokument | Innhold |
@@ -227,6 +229,7 @@ gang. En blandet samling på flere hundre GB der mange modeller deler tensorer, 
 | [docs/languages.md](../languages.md) | oversettelser |
 
 <a id="contributing"></a>
+
 ## Bidra
 
 Issues og pull requests er velkomne. Hold endringene små og fokuserte, legg til tester som
@@ -235,6 +238,7 @@ gjennom. Ikke ta med ekte modellvekter eller private data i tester, issues eller
 requests.
 
 <a id="license"></a>
+
 ## Lisens
 
 Dobbeltlisensiert under AGPL-3.0-only eller en kommersiell lisens (se

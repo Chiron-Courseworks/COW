@@ -1,13 +1,4 @@
-<div align="center">
-<pre>
- ██████╗ ██████╗ ██╗    ██╗
-██╔════╝██╔═══██╗██║    ██║
-██║     ██║   ██║██║ █╗ ██║
-██║     ██║   ██║██║███╗██║
-╚██████╗╚██████╔╝╚███╔███╔╝
- ╚═════╝ ╚═════╝  ╚══╝╚══╝ 
-</pre>
-</div>
+<p align="center"><img src="../assets/cow-banner.svg" alt="COW" width="318"></p>
 
 <div align="center">
 
@@ -26,6 +17,7 @@
 </div>
 
 <a id="introduction"></a>
+
 ## Giriş
 
 Model ağırlık dosyaları büyüktür; birden fazla checkpoint, ince ayarlı (fine-tuned) ve
@@ -48,6 +40,7 @@ adlı komut satırı aracıdır.
   kopya yazmadan ağırlıkları doğrudan GPU belleğine yükleyebilir.
 
 <a id="highlights"></a>
+
 ## Öne çıkanlar
 
 - Dosyalar, checkpoint'ler ve modeller arasında özdeş tensörlerin tam tekilleştirilmesi.
@@ -59,10 +52,11 @@ adlı komut satırı aracıdır.
   düzeni.
 - Yapılandırılabilir bellek bütçesiyle paralel içe aktarma ve geri yükleme.
 - Çalışma kopyaları için çıkarma, düzenleme, yeniden paketleme ve serbest bırakma iş akışı.
-- Baytlar yayılmadan önce her segmenti doğrulayan akış API'si.
+- Baytlar iletilmeden önce her segmenti doğrulayan akış API'si.
 - Akış yolu üzerine kurulu bir vLLM yükleme biçimi eklentisi (`--load-format cow`).
 
 <a id="quick-start"></a>
+
 ## Hızlı başlangıç
 
 ```bash
@@ -91,12 +85,13 @@ kaldığınızda orijinalleri kendiniz silin ya da çıkarılmış bir kopyayı 
 doğruladıktan sonra yeniden kaldırmak için `tree-release` kullanın.
 
 <a id="install"></a>
+
 ## Kurulum
 
 Kararlı bir Rust araç zinciri gerektirir.
 
 ```bash
-git clone <repository-url> cow && cd cow
+git clone https://github.com/mdmurphy822/COW cow && cd cow
 cargo build --release                     # target/release/cowctl
 cargo install --path crates/cow --bin cowctl
 ```
@@ -113,6 +108,7 @@ pip install ./python
 Eklentiyi pip olmadan kurmak için [Doğrudan GPU'ya](../direct-to-gpu.md) bölümüne bakın.
 
 <a id="command-line"></a>
+
 ## Komut satırı
 
 `cowctl <store-dir> <command> <args...>`
@@ -134,6 +130,7 @@ Eklentiyi pip olmadan kurmak için [Doğrudan GPU'ya](../direct-to-gpu.md) böl�
 [docs/cli.md](../cli.md).
 
 <a id="library"></a>
+
 ## Kütüphane
 
 ```rust
@@ -153,6 +150,7 @@ tüm ağaç karşılıklarını, doğrulanmış akışı (`stream_tree_file`, `s
 yalnızca başlıktan keşfi (`safetensors_header`) sunar. Bkz. [docs/library.md](../library.md).
 
 <a id="direct-to-gpu"></a>
+
 ## Doğrudan GPU'ya
 
 Bir çıkarım motoru normalde ağırlık dosyalarını diskten okur; bu da sıkıştırılmış deponun
@@ -161,7 +159,7 @@ doğrulanmış baytlarını dosya sırasıyla, her seferinde bir tensör olacak 
 aygıta yükleyen herhangi bir bileşene akıtabilir. Hiçbir şey çıkarılmaz, disk iki kez
 kullanılmaz ve soğuk açılış bir açma adımını beklemez.
 
-Depo, bunu yapan bir vLLM eklentisiyle birlikte gelir:
+Repo, bunu yapan bir vLLM eklentisiyle birlikte gelir:
 
 ```bash
 vllm serve /path/to/model_dir --load-format cow \
@@ -172,13 +170,14 @@ Adım adım tarif, diğer motorlar için Rust tarifi ve bir sorun giderme tablos
 [docs/direct-to-gpu.md](../direct-to-gpu.md) içindedir.
 
 <a id="how-it-works"></a>
+
 ## Nasıl çalışır
 
 1. **Segmentlere ayırma.** Bir safetensors dosyası başlığına, her tensöre ve varsa dolgu ya da
    sondaki baytlara bölünür. 16 MiB'tan büyük tensörler satır sınırlarından parçalara kesilir.
    safetensors olmayan bir dosya tek bir türsüz segmenttir.
 2. **Tam tekilleştirme.** Her segment BLAKE3 ile özetlenir. Depoda zaten bulunan bir segment
-   (aynı baytlar, aynı dtype) dosyalar ve ağaçlar arasında bile yeniden yazılmaz.
+   (aynı baytlar, aynı dtype) birden fazla dosyada veya ağaçta geçse de yalnızca bir kez yazılır.
 3. **Düzlem ayırma.** Çok baytlı dtype'lar bayt düzlemlerine ayrılır; böylece düşük entropili
    alanlar (BF16 ve F32 üsleri) gürültülü mantis bitlerinden ayrılır.
 4. **Entropi kodlaması.** Düzlemler dört şeritli, statik tablolu bir rANS kodlayıcıyla
@@ -191,6 +190,7 @@ Adım adım tarif, diğer motorlar için Rust tarifi ve bir sorun giderme tablos
    [docs/format.md](../format.md).
 
 <a id="benchmarks"></a>
+
 ## Kıyaslamalar
 
 Tasarruf içeriğe bağlıdır. dtype'a göre tipik kayıpsız sonuçlar: BF16 ağırlıkları yaklaşık
@@ -201,6 +201,7 @@ koleksiyon genel olarak yaklaşık %29 tasarruf sağladı. Yöntem, uyarılar ve
 komutları: [docs/benchmarks.md](../benchmarks.md).
 
 <a id="safety-model"></a>
+
 ## Güvenlik modeli
 
 - Kaynaklar içe aktarma sırasında salt okunur olarak açılır.
@@ -216,6 +217,7 @@ komutları: [docs/benchmarks.md](../benchmarks.md).
 - Ağ erişimi yoktur ve hiçbir şeyin otomatik indirilmesi yoktur.
 
 <a id="documentation"></a>
+
 ## Belgeler
 
 | Belge | İçerik |
@@ -228,6 +230,7 @@ komutları: [docs/benchmarks.md](../benchmarks.md).
 | [docs/languages.md](../languages.md) | çeviriler |
 
 <a id="contributing"></a>
+
 ## Katkıda bulunma
 
 Issue'lar ve pull request'ler memnuniyetle karşılanır. Değişiklikleri küçük ve odaklı tutun,
@@ -236,6 +239,7 @@ paketinin geçtiğinden emin olun. Testlere, issue'lara veya pull request'lere g
 ağırlıkları ya da özel veriler eklemeyin.
 
 <a id="license"></a>
+
 ## Lisans
 
 AGPL-3.0-only veya ticari lisans olmak üzere çifte lisanslıdır (bkz.

@@ -1,13 +1,4 @@
-<div align="center">
-<pre>
- ██████╗ ██████╗ ██╗    ██╗
-██╔════╝██╔═══██╗██║    ██║
-██║     ██║   ██║██║ █╗ ██║
-██║     ██║   ██║██║███╗██║
-╚██████╗╚██████╔╝╚███╔███╔╝
- ╚═════╝ ╚═════╝  ╚══╝╚══╝ 
-</pre>
-</div>
+<p align="center"><img src="../assets/cow-banner.svg" alt="COW" width="318"></p>
 
 <div align="center">
 
@@ -83,7 +74,7 @@ A ingestão apenas lê a origem; nunca a modifica nem a remove. Apague os origin
 Requer uma toolchain Rust estável.
 
 ```bash
-git clone <repository-url> cow && cd cow
+git clone https://github.com/mdmurphy822/COW cow && cd cow
 cargo build --release                     # target/release/cowctl
 cargo install --path crates/cow --bin cowctl
 ```
@@ -157,7 +148,7 @@ O passo a passo, a receita em Rust para outros motores e uma tabela de solução
 ## Como funciona
 
 1. **Segmentação.** Um arquivo safetensors é dividido em seu cabeçalho, cada tensor e qualquer preenchimento ou bytes finais. Tensores maiores que 16 MiB são cortados em blocos nos limites de linha. Um arquivo que não é safetensors é um único segmento sem tipo.
-2. **Deduplicação exata.** Cada segmento recebe um hash BLAKE3. Um segmento que já está no armazenamento (mesmos bytes, mesmo dtype) não é gravado de novo, nem entre arquivos nem entre árvores.
+2. **Deduplicação exata.** Cada segmento recebe um hash BLAKE3. Um segmento que já está no armazenamento (mesmos bytes, mesmo dtype) é gravado apenas uma vez, mesmo quando aparece em vários arquivos ou árvores.
 3. **Divisão em planos.** Dtypes multibyte são divididos em planos de bytes para que os campos de baixa entropia (os expoentes de BF16 e F32) fiquem separados dos bits ruidosos da mantissa.
 4. **Codificação de entropia.** Os planos são codificados com um codificador rANS de tabela estática de quatro lanes ou mantidos como bytes armazenados. Matrizes BF16 usam um modelo de contexto: o plano de expoentes é codificado por faixa de escala de linha, e o plano de sinal e mantissa, por valor de expoente.
 5. **Verificação.** Os blobs carregam um checksum, os manifestos carregam um checksum, cada segmento decodificado é comparado com seu hash registrado e cada arquivo restaurado ou transmitido é comparado com seu hash BLAKE3 do arquivo inteiro. Detalhes: [docs/format.md](../format.md).
@@ -203,4 +194,4 @@ Issues e pull requests são bem-vindos. Mantenha as mudanças pequenas e focadas
 
 ## Licença
 
-Licenciado em dupla licença: AGPL-3.0-only ou uma licença comercial (veja [LICENSE](../../LICENSE) e [COMMERCIAL-LICENSE.md](../../COMMERCIAL-LICENSE.md)). Copyright 2026 Matthew D. Murphy. As licenças comerciais são emitidas pela Chiron Courseworks (https://chironcourseworks.com).
+Licenciado sob dupla licença: AGPL-3.0-only ou uma licença comercial (veja [LICENSE](../../LICENSE) e [COMMERCIAL-LICENSE.md](../../COMMERCIAL-LICENSE.md)). Copyright 2026 Matthew D. Murphy. As licenças comerciais são emitidas pela Chiron Courseworks (https://chironcourseworks.com).

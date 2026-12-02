@@ -1,13 +1,4 @@
-<div align="center">
-<pre>
- ██████╗ ██████╗ ██╗    ██╗
-██╔════╝██╔═══██╗██║    ██║
-██║     ██║   ██║██║ █╗ ██║
-██║     ██║   ██║██║███╗██║
-╚██████╗╚██████╔╝╚███╔███╔╝
- ╚═════╝ ╚═════╝  ╚══╝╚══╝ 
-</pre>
-</div>
+<p align="center"><img src="../assets/cow-banner.svg" alt="COW" width="318"></p>
 
 <div align="center">
 
@@ -26,6 +17,7 @@
 </div>
 
 <a id="introduction"></a>
+
 ## Introduktion
 
 Viktfiler för modeller är stora, och en maskin som lagrar flera checkpoints, finjusterade
@@ -39,7 +31,7 @@ och ger tillbaka dem **byte för byte**.
   återställning och varje ström.
 - **Enbart lokalt.** Ett lager är en katalog med vanliga filer. COW öppnar inga
   nätverksanslutningar och laddar inte ned något.
-- **Felsäkert stängt (fail closed).** En saknad blob, ett skadat segment, en felaktig
+- **Stänger vid fel (fail closed).** En saknad blob, ett skadat segment, en felaktig
   kontrollsumma eller en hash som inte stämmer är ett fel, aldrig en tyst ersättning. En
   återställning skriver till en temporär fil eller katalog och döper om den till sin plats
   först efter verifiering.
@@ -48,6 +40,7 @@ och ger tillbaka dem **byte för byte**.
   direkt i GPU-minnet utan att först skriva en uppackad kopia till disk.
 
 <a id="highlights"></a>
+
 ## Höjdpunkter
 
 - Exakt deduplicering av identiska tensorer över filer, checkpoints och modeller.
@@ -63,6 +56,7 @@ och ger tillbaka dem **byte för byte**.
 - Ett vLLM-plugin för inläsningsformat (`--load-format cow`) byggt på strömningsvägen.
 
 <a id="quick-start"></a>
+
 ## Snabbstart
 
 ```bash
@@ -86,17 +80,18 @@ cowctl "$STORE" tree-extract my-models /path/to/restored
 cowctl "$STORE" tree-status /path/to/restored
 ```
 
-Inläsningen läser bara källan; den ändrar eller tar aldrig bort den. Radera originalen själv
+Inläsningen läser bara källan; den ändrar den aldrig och tar aldrig bort den. Radera originalen själv
 när du är nöjd med lagret, eller använd `tree-release` på en utpackad kopia för att ta bort
 den igen efter att den har kontrollerats mot lagret.
 
 <a id="install"></a>
+
 ## Installation
 
 Kräver en stabil Rust-verktygskedja.
 
 ```bash
-git clone <repository-url> cow && cd cow
+git clone https://github.com/mdmurphy822/COW cow && cd cow
 cargo build --release                     # target/release/cowctl
 cargo install --path crates/cow --bin cowctl
 ```
@@ -113,6 +108,7 @@ pip install ./python
 Se [Direkt till GPU](../direct-to-gpu.md) för att installera pluginet utan pip.
 
 <a id="command-line"></a>
+
 ## Kommandorad
 
 `cowctl <store-dir> <command> <args...>`
@@ -134,6 +130,7 @@ Slutkoder: 0 lyckades, 1 fel, 3 vägrad, 4 inte lagrad. Fullständig referens:
 [docs/cli.md](../cli.md).
 
 <a id="library"></a>
+
 ## Bibliotek
 
 ```rust
@@ -154,6 +151,7 @@ motsvarigheter för hela träd, verifierad strömning (`stream_tree_file`,
 [docs/library.md](../library.md).
 
 <a id="direct-to-gpu"></a>
+
 ## Direkt till GPU
 
 En inferensmotor läser normalt viktfiler från disk, vilket innebär att det komprimerade
@@ -173,13 +171,14 @@ Steg-för-steg-receptet, Rust-receptet för andra motorer och en felsökningstab
 [docs/direct-to-gpu.md](../direct-to-gpu.md).
 
 <a id="how-it-works"></a>
+
 ## Så fungerar det
 
 1. **Segmentering.** En safetensors-fil delas upp i sitt huvud, varje tensor och eventuella
    utfyllnads- eller avslutande byte. Tensorer större än 16 MiB skärs i bitar på radgränser.
    En fil som inte är safetensors är ett enda otypat segment.
 2. **Exakt deduplicering.** Varje segment hashas med BLAKE3. Ett segment som redan finns i
-   lagret (samma byte, samma dtype) skrivs inte igen, varken över filer eller över träd.
+   lagret (samma byte, samma dtype) skrivs bara en gång, även när det förekommer i flera filer eller träd.
 3. **Uppdelning i plan.** Flerbytes-dtype delas upp i byteplan så att fält med låg entropi
    (BF16- och F32-exponenter) skiljs från brusiga mantissbitar.
 4. **Entropikodning.** Planen kodas med en fyrfilig rANS-kodare med statisk tabell eller
@@ -190,6 +189,7 @@ Steg-för-steg-receptet, Rust-receptet för andra motorer och en felsökningstab
    jämförs med sin BLAKE3-hash för hela filen. Detaljer: [docs/format.md](../format.md).
 
 <a id="benchmarks"></a>
+
 ## Prestandatester
 
 Besparingen beror på innehållet. Typiska förlustfria resultat per dtype: BF16-vikter sparar
@@ -200,6 +200,7 @@ cirka 29 % totalt. Metod, förbehåll och kommandon för att återskapa resultat
 [docs/benchmarks.md](../benchmarks.md).
 
 <a id="safety-model"></a>
+
 ## Säkerhetsmodell
 
 - Källor öppnas skrivskyddat under inläsning.
@@ -215,6 +216,7 @@ cirka 29 % totalt. Metod, förbehåll och kommandon för att återskapa resultat
 - Det finns ingen nätverksåtkomst och ingen automatisk nedladdning av något.
 
 <a id="documentation"></a>
+
 ## Dokumentation
 
 | Dokument | Innehåll |
@@ -227,6 +229,7 @@ cirka 29 % totalt. Metod, förbehåll och kommandon för att återskapa resultat
 | [docs/languages.md](../languages.md) | översättningar |
 
 <a id="contributing"></a>
+
 ## Bidra
 
 Issues och pull requests är välkomna. Håll ändringarna små och fokuserade, lägg till tester
@@ -235,6 +238,7 @@ testsviten går igenom. Ta inte med verkliga modellvikter eller privata data i t
 eller pull requests.
 
 <a id="license"></a>
+
 ## Licens
 
 Dubbellicensierad under AGPL-3.0-only eller en kommersiell licens (se

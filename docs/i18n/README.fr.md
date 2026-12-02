@@ -1,13 +1,4 @@
-<div align="center">
-<pre>
- ██████╗ ██████╗ ██╗    ██╗
-██╔════╝██╔═══██╗██║    ██║
-██║     ██║   ██║██║ █╗ ██║
-██║     ██║   ██║██║███╗██║
-╚██████╗╚██████╔╝╚███╔███╔╝
- ╚═════╝ ╚═════╝  ╚══╝╚══╝ 
-</pre>
-</div>
+<p align="center"><img src="../assets/cow-banner.svg" alt="COW" width="318"></p>
 
 <div align="center">
 
@@ -99,7 +90,7 @@ extraite pour la supprimer à nouveau après vérification par rapport au magasi
 Nécessite une toolchain Rust stable.
 
 ```bash
-git clone <repository-url> cow && cd cow
+git clone https://github.com/mdmurphy822/COW cow && cd cow
 cargo build --release                     # target/release/cowctl
 cargo install --path crates/cow --bin cowctl
 ```
@@ -186,8 +177,8 @@ se trouvent dans [docs/direct-to-gpu.md](../direct-to-gpu.md).
    sur des frontières de lignes. Un fichier qui n'est pas safetensors constitue un unique segment
    non typé.
 2. **Déduplication exacte.** Chaque segment est haché avec BLAKE3. Un segment déjà présent dans le
-   magasin (mêmes octets, même dtype) n'est pas réécrit, d'un fichier à l'autre et d'une
-   arborescence à l'autre.
+   magasin (mêmes octets, même dtype) n'est écrit qu'une seule fois, même lorsqu'il apparaît dans
+   plusieurs fichiers ou arborescences.
 3. **Séparation en plans.** Les dtypes multi-octets sont séparés en plans d'octets afin que les
    champs de faible entropie (exposants BF16 et F32) soient isolés des bits de mantisse bruités.
 4. **Codage entropique.** Les plans sont codés avec un codeur rANS à table statique à quatre voies

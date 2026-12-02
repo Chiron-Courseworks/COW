@@ -1,17 +1,8 @@
-<div align="center">
-<pre>
- ██████╗ ██████╗ ██╗    ██╗
-██╔════╝██╔═══██╗██║    ██║
-██║     ██║   ██║██║ █╗ ██║
-██║     ██║   ██║██║███╗██║
-╚██████╗╚██████╔╝╚███╔███╔╝
- ╚═════╝ ╚═════╝  ╚══╝╚══╝ 
-</pre>
-</div>
+<p align="center"><img src="../assets/cow-banner.svg" alt="COW" width="318"></p>
 
 <div align="center">
 
-*Compressed Open Weights: aħżen il-piżijiet tal-mudelli mingħajr telf, irrestawra l-bytes eżatti, jew ixxandar direttament lejn il-GPU.*
+*Compressed Open Weights: aħżen il-piżijiet tal-mudelli mingħajr telf, irrestawra l-bytes eżatti, jew stream-ja direttament lejn il-GPU.*
 
 [![License](https://img.shields.io/badge/license-AGPL--3.0--only%20OR%20Commercial-blue)](https://chironcourseworks.com)
 [![Rust](https://img.shields.io/badge/rust-1.87%2B-orange)](https://www.rust-lang.org)
@@ -26,10 +17,11 @@
 </div>
 
 <a id="introduction"></a>
+
 ## Introduzzjoni
 
 Il-fajls tal-piżijiet tal-mudelli huma kbar, u magna li żżomm diversi checkpoints, fine-tunes u
-varjanti kwantizzati tqatta' l-biċċa l-kbira tad-disk tagħha fuq bytes li jirrepetu jew li
+varjanti kwantizzati tuża l-biċċa l-kbira tad-disk tagħha għal bytes li jirrepetu jew li
 jġorru ftit informazzjoni. COW (Compressed Open Weights) hija librerija tal-Rust u għodda tal-linja
 tal-kmand, `cowctl`, li taħżen dawk il-fajls f'maħżen kompatt indirizzat skont il-kontenut u
 tagħtihom lura **byte b'byte**.
@@ -47,6 +39,7 @@ tagħtihom lura **byte b'byte**.
   dekompressata fid-disk.
 
 <a id="highlights"></a>
+
 ## Karatteristiċi ewlenin
 
 - Dedupplikazzjoni eżatta ta' tensors identiċi bejn fajls, checkpoints u mudelli.
@@ -61,6 +54,7 @@ tagħtihom lura **byte b'byte**.
 - Plugin tal-format tat-tagħbija tal-vLLM (`--load-format cow`) mibni fuq il-mogħdija tal-istreaming.
 
 <a id="quick-start"></a>
+
 ## Bidu malajr
 
 ```bash
@@ -89,12 +83,13 @@ meta tkun sodisfatt bil-maħżen, jew uża `tree-release` fuq kopja estratta bie
 wara li tkun ġiet ivverifikata kontra l-maħżen.
 
 <a id="install"></a>
+
 ## Installazzjoni
 
 Teħtieġ toolchain tal-Rust stabbli.
 
 ```bash
-git clone <repository-url> cow && cd cow
+git clone https://github.com/mdmurphy822/COW cow && cd cow
 cargo build --release                     # target/release/cowctl
 cargo install --path crates/cow --bin cowctl
 ```
@@ -110,6 +105,7 @@ pip install ./python
 Ara [Direttament lejn il-GPU](../direct-to-gpu.md) biex tinstalla l-plugin mingħajr pip.
 
 <a id="command-line"></a>
+
 ## Linja tal-kmand
 
 `cowctl <store-dir> <command> <args...>`
@@ -131,6 +127,7 @@ Kodiċijiet tal-ħruġ: 0 suċċess, 1 żball, 3 miċħud, 4 mhux maħżun. Refe
 [docs/cli.md](../cli.md).
 
 <a id="library"></a>
+
 ## Librerija
 
 ```rust
@@ -150,10 +147,11 @@ siġar sħaħ, streaming ivverifikat (`stream_tree_file`, `stream_safetensors`) 
 biss (`safetensors_header`). Ara [docs/library.md](../library.md).
 
 <a id="direct-to-gpu"></a>
+
 ## Direttament lejn il-GPU
 
 Magna tal-inferenza normalment taqra l-fajls tal-piżijiet mid-disk, li jfisser li l-maħżen
-kompress irid jiġi mpakkjat l-ewwel f'kopja sħiħa oħra. Minflok, COW jista' jistreama l-bytes
+kompress irid jiġi ddekompressat l-ewwel f'kopja sħiħa oħra. Minflok, COW jista' jistreama l-bytes
 ivverifikati ta' kull fajl bl-ordni tal-fajl, tensor wieħed kull darba, lil dak li jgħabbihom fuq
 l-apparat. Xejn ma jiġi estratt, id-disk ma jintużax darbtejn, u l-bidu kiesaħ ma jistennax pass
 ta' dekompressjoni.
@@ -169,13 +167,14 @@ Ir-riċetta pass pass, ir-riċetta tar-Rust għal magni oħra u tabella ta' solu
 jinsabu f'[docs/direct-to-gpu.md](../direct-to-gpu.md).
 
 <a id="how-it-works"></a>
+
 ## Kif jaħdem
 
 1. **Segmentazzjoni.** Fajl safetensors jinqasam fl-header tiegħu, kull tensor, u kwalunkwe padding
    jew bytes tat-tmiem. Tensors akbar minn 16 MiB jinqatgħu f'biċċiet fuq il-konfini tar-ringieli.
    Fajl li mhuwiex safetensors huwa segment wieħed mingħajr tip.
 2. **Dedup eżatt.** Kull segment jiġi hashjat b'BLAKE3. Segment li diġà jinsab fil-maħżen
-   (l-istess bytes, l-istess dtype) ma jergax jinkiteb, bejn fajls u bejn siġar.
+   (l-istess bytes, l-istess dtype) ma jerġax jinkiteb, bejn fajls u bejn siġar.
 3. **Qsim f'pjani.** Dtypes multi-byte jinqasmu f'pjani tal-bytes sabiex l-oqsma b'entropija baxxa
    (l-esponenti BF16 u F32) jinfirdu mill-bits storbjużi tal-mantissa.
 4. **Kodifikazzjoni tal-entropija.** Il-pjani jiġu kodifikati b'kodifikatur rANS b'erba' korsiji u
@@ -187,15 +186,17 @@ jinsabu f'[docs/direct-to-gpu.md](../direct-to-gpu.md).
    mal-hash BLAKE3 tal-fajl kollu tiegħu. Dettalji: [docs/format.md](../format.md).
 
 <a id="benchmarks"></a>
+
 ## Benchmarks
 
-Il-iffrankar jiddependi mill-kontenut. Riżultati tipiċi mingħajr telf skont id-dtype: il-piżijiet BF16
+L-iffrankar jiddependi mill-kontenut. Riżultati tipiċi mingħajr telf skont id-dtype: il-piżijiet BF16
 jiffrankaw madwar 34%, FP8 (E4M3) madwar 17-18%, checkpoints F32 madwar 19%, FP4 ippakkjat u fajls
 kwantizzati GGUF madwar 3-5%, u tensors maqsuma bejn checkpoints jinħażnu darba. Kollezzjoni mħallta
 ta' diversi mijiet ta' GB li fiha ħafna mudelli jaqsmu tensors iffrankat madwar 29% b'mod ġenerali.
 Metodu, avviżi u kmandi ta' riproduzzjoni: [docs/benchmarks.md](../benchmarks.md).
 
 <a id="safety-model"></a>
+
 ## Mudell tas-sigurtà
 
 - Is-sorsi jinfetħu bil-qari biss waqt l-ingest.
@@ -211,6 +212,7 @@ Metodu, avviżi u kmandi ta' riproduzzjoni: [docs/benchmarks.md](../benchmarks.m
 - M'hemm l-ebda aċċess tan-netwerk u l-ebda download awtomatiku ta' xejn.
 
 <a id="documentation"></a>
+
 ## Dokumentazzjoni
 
 | Dokument | Kontenut |
@@ -223,6 +225,7 @@ Metodu, avviżi u kmandi ta' riproduzzjoni: [docs/benchmarks.md](../benchmarks.m
 | [docs/languages.md](../languages.md) | traduzzjonijiet |
 
 <a id="contributing"></a>
+
 ## Ikkontribwixxi
 
 Issues u pull requests huma milqugħin. Żomm il-bidliet żgħar u ffokati, żid testijiet li jużaw dejta
@@ -230,6 +233,7 @@ sintetika biss, u kun żgur li `cargo fmt`, `cargo clippy` u s-suite tat-testiji
 piżijiet reali ta' mudelli jew dejta privata f'testijiet, issues jew pull requests.
 
 <a id="license"></a>
+
 ## Liċenzja
 
 Liċenzjat doppjament: AGPL-3.0-only jew liċenzja kummerċjali (ara

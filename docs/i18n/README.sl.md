@@ -1,13 +1,4 @@
-<div align="center">
-<pre>
- ██████╗ ██████╗ ██╗    ██╗
-██╔════╝██╔═══██╗██║    ██║
-██║     ██║   ██║██║ █╗ ██║
-██║     ██║   ██║██║███╗██║
-╚██████╗╚██████╔╝╚███╔███╔╝
- ╚═════╝ ╚═════╝  ╚══╝╚══╝ 
-</pre>
-</div>
+<p align="center"><img src="../assets/cow-banner.svg" alt="COW" width="318"></p>
 
 <div align="center">
 
@@ -26,12 +17,13 @@
 </div>
 
 <a id="introduction"></a>
+
 ## Uvod
 
 Datoteke z utežmi modelov so velike, računalnik, ki hrani več kontrolnih točk (checkpointov),
 fino prilagojenih (fine-tuned) in kvantiziranih različic, pa večino diska porabi za bajte, ki
 se ponavljajo ali nosijo malo informacij. COW (Compressed Open Weights) je knjižnica v
-Rustu in ukazna vrstica `cowctl`, ki te datoteke shranita v kompaktno shrambo, naslovljeno z
+Rustu in orodje ukazne vrstice `cowctl`, ki te datoteke shranita v kompaktno shrambo, naslovljeno z
 vsebino, in jih vrneta **bajt za bajtom**.
 
 - **Brez izgub.** Vsaka datoteka, obnovljena iz shrambe, je enaka datoteki, ki je vanjo
@@ -39,7 +31,7 @@ vsebino, in jih vrneta **bajt za bajtom**.
   obnovitvi in vsakem pretoku.
 - **Samo lokalno.** Shramba je imenik navadnih datotek. COW ne odpira omrežnih povezav in
   ničesar ne prenaša.
-- **Varen odpoved (fail closed).** Manjkajoč blob, poškodovan segment, napačna kontrolna
+- **Varna odpoved (fail closed).** Manjkajoč blob, poškodovan segment, napačna kontrolna
   vsota ali neujemanje zgoščene vrednosti je napaka, nikoli tiha zamenjava. Obnovitev piše v
   začasno datoteko ali imenik in ju na končno mesto preimenuje šele po preverjanju.
 - **Izvlečena kopija ni potrebna.** Iste preverjene bajte je mogoče pretakati porabniku
@@ -47,6 +39,7 @@ vsebino, in jih vrneta **bajt za bajtom**.
   neposredno v pomnilnik GPE, ne da bi bilo treba na disk najprej zapisati razpakirano kopijo.
 
 <a id="highlights"></a>
+
 ## Poudarki
 
 - Natančna deduplikacija enakih tenzorjev med datotekami, kontrolnimi točkami in modeli.
@@ -62,6 +55,7 @@ vsebino, in jih vrneta **bajt za bajtom**.
 - Vtičnik za obliko nalaganja vLLM (`--load-format cow`), zgrajen na pretočni poti.
 
 <a id="quick-start"></a>
+
 ## Hiter začetek
 
 ```bash
@@ -90,12 +84,13 @@ shrambo zadovoljni, ali pa uporabite `tree-release` na izvlečeni kopiji, da jo 
 glede na shrambo spet odstranite.
 
 <a id="install"></a>
+
 ## Namestitev
 
 Zahteva stabilno orodno verigo Rust.
 
 ```bash
-git clone <repository-url> cow && cd cow
+git clone https://github.com/mdmurphy822/COW cow && cd cow
 cargo build --release                     # target/release/cowctl
 cargo install --path crates/cow --bin cowctl
 ```
@@ -112,6 +107,7 @@ pip install ./python
 Za namestitev vtičnika brez pip glejte [Neposredno na GPE](../direct-to-gpu.md).
 
 <a id="command-line"></a>
+
 ## Ukazna vrstica
 
 `cowctl <store-dir> <command> <args...>`
@@ -133,6 +129,7 @@ Izhodne kode: 0 uspeh, 1 napaka, 3 zavrnjeno, 4 ni shranjeno. Celoten opis:
 [docs/cli.md](../cli.md).
 
 <a id="library"></a>
+
 ## Knjižnica
 
 ```rust
@@ -153,6 +150,7 @@ enakovredne funkcije za celotna drevesa, preverjeno pretakanje (`stream_tree_fil
 [docs/library.md](../library.md).
 
 <a id="direct-to-gpu"></a>
+
 ## Neposredno na GPE
 
 Inferenčni pogon običajno bere datoteke z utežmi z diska, kar pomeni, da je treba stisnjeno
@@ -172,13 +170,14 @@ Postopek korak za korakom, recept v Rustu za druge pogone in tabela za odpravlja
 v [docs/direct-to-gpu.md](../direct-to-gpu.md).
 
 <a id="how-it-works"></a>
+
 ## Kako deluje
 
 1. **Segmentacija.** Datoteka safetensors se razdeli na glavo, vsak tenzor ter morebitne
    zapolnilne ali končne bajte. Tenzorji, večji od 16 MiB, se razrežejo na kose na mejah
    vrstic. Datoteka, ki ni safetensors, je en sam netipiziran segment.
 2. **Natančna deduplikacija.** Vsak segment se zgosti z BLAKE3. Segment, ki je že v shrambi
-   (isti bajti, isti dtype), se ne zapiše znova, med datotekami in med drevesi.
+   (isti bajti, isti dtype), se zapiše samo enkrat, tudi če se pojavi v več datotekah ali drevesih.
 3. **Razdelitev na ravnine.** Večbajtni dtype se razdelijo na bajtne ravnine, da se polja z
    nizko entropijo (eksponenti BF16 in F32) ločijo od šumnih bitov mantise.
 4. **Entropijsko kodiranje.** Ravnine se kodirajo s štiripasovnim rANS kodirnikom s
@@ -191,6 +190,7 @@ v [docs/direct-to-gpu.md](../direct-to-gpu.md).
    Podrobnosti: [docs/format.md](../format.md).
 
 <a id="benchmarks"></a>
+
 ## Primerjalni testi
 
 Prihranki so odvisni od vsebine. Tipični rezultati brez izgub po dtype: uteži BF16 prihranijo
@@ -201,6 +201,7 @@ deli tenzorje, je skupno prihranila približno 29 %. Metoda, opozorila in ukazi 
 ponovitev: [docs/benchmarks.md](../benchmarks.md).
 
 <a id="safety-model"></a>
+
 ## Varnostni model
 
 - Viri se med vnosom odpirajo samo za branje.
@@ -216,6 +217,7 @@ ponovitev: [docs/benchmarks.md](../benchmarks.md).
 - Omrežnega dostopa ni in nič se ne prenaša samodejno.
 
 <a id="documentation"></a>
+
 ## Dokumentacija
 
 | Dokument | Vsebina |
@@ -228,6 +230,7 @@ ponovitev: [docs/benchmarks.md](../benchmarks.md).
 | [docs/languages.md](../languages.md) | prevodi |
 
 <a id="contributing"></a>
+
 ## Prispevanje
 
 Issues in pull requesti so dobrodošli. Spremembe naj bodo majhne in osredotočene, dodajajte
@@ -236,6 +239,7 @@ teste, ki uporabljajo samo sintetične podatke, in poskrbite, da gredo skozi `ca
 modelov ali zasebnih podatkov.
 
 <a id="license"></a>
+
 ## Licenca
 
 Dvojna licenca: AGPL-3.0-only ali komercialna licenca (glejte

@@ -1,17 +1,8 @@
-<div align="center">
-<pre>
- ██████╗ ██████╗ ██╗    ██╗
-██╔════╝██╔═══██╗██║    ██║
-██║     ██║   ██║██║ █╗ ██║
-██║     ██║   ██║██║███╗██║
-╚██████╗╚██████╔╝╚███╔███╔╝
- ╚═════╝ ╚═════╝  ╚══╝╚══╝ 
-</pre>
-</div>
+<p align="center"><img src="../assets/cow-banner.svg" alt="COW" width="318"></p>
 
 <div align="center">
 
-*Compressed Open Weights: чувајте тежине модела без губитака, обновите тачне бајтове или их стримујте директно на GPU.*
+*Compressed Open Weights: чувајте тежине модела без губитака, вратите исте бајтове или их стримујте директно на GPU.*
 
 [![License](https://img.shields.io/badge/license-AGPL--3.0--only%20OR%20Commercial-blue)](https://chironcourseworks.com)
 [![Rust](https://img.shields.io/badge/rust-1.87%2B-orange)](https://www.rust-lang.org)
@@ -26,6 +17,7 @@
 </div>
 
 <a id="introduction"></a>
+
 ## Увод
 
 Датотеке са тежинама модела су велике, а рачунар који чува више чекпоинта, фино подешених
@@ -43,10 +35,11 @@
   збир или неусклађен хеш јесте грешка, никада тиха замена. Обнова пише у привремену датотеку
   или директоријум и премешта их на крајње место тек након провере.
 - **Није потребна издвојена копија.** Исти проверени бајтови могу се стримовати потрошачу
-  (`cowctl tree-cat` или Rust API за стримовање), па инференцијски мотор може учитати тежине
+  (`cowctl tree-cat` или Rust API за стримовање), па инференцијски мотор може да учита тежине
   директно у GPU меморију без претходног уписивања распаковане копије на диск.
 
 <a id="highlights"></a>
+
 ## Главне одлике
 
 - Тачна дедупликација идентичних тензора између датотека, чекпоинта и модела.
@@ -62,6 +55,7 @@
 - vLLM додатак за формат учитавања (`--load-format cow`) изграђен на путањи стримовања.
 
 <a id="quick-start"></a>
+
 ## Брзи почетак
 
 ```bash
@@ -69,7 +63,7 @@
 cargo build --release
 export PATH="$PWD/target/release:$PATH"
 
-# 2. Учитајте стабло директоријума (фасциклу модела, Hugging Face кеш, било шта)
+# 2. Учитајте стабло директоријума (фасцикла модела, Hugging Face кеш, било шта)
 export STORE=/path/to/store
 cowctl "$STORE" tree-ingest my-models /path/to/models
 
@@ -90,12 +84,13 @@ cowctl "$STORE" tree-status /path/to/restored
 уклонили након провере у односу на складиште.
 
 <a id="install"></a>
+
 ## Инсталација
 
 Потребан је стабилан Rust алатни ланац.
 
 ```bash
-git clone <repository-url> cow && cd cow
+git clone https://github.com/mdmurphy822/COW cow && cd cow
 cargo build --release                     # target/release/cowctl
 cargo install --path crates/cow --bin cowctl
 ```
@@ -112,6 +107,7 @@ pip install ./python
 За инсталацију додатка без pip-а погледајте [Директно на GPU](../direct-to-gpu.md).
 
 <a id="command-line"></a>
+
 ## Командна линија
 
 `cowctl <store-dir> <command> <args...>`
@@ -133,6 +129,7 @@ pip install ./python
 [docs/cli.md](../cli.md).
 
 <a id="library"></a>
+
 ## Библиотека
 
 ```rust
@@ -153,6 +150,7 @@ fn main() -> cow::Result<()> {
 [docs/library.md](../library.md).
 
 <a id="direct-to-gpu"></a>
+
 ## Директно на GPU
 
 Инференцијски мотор обично чита датотеке са тежинама са диска, што значи да компримовано
@@ -172,6 +170,7 @@ vllm serve /path/to/model_dir --load-format cow \
 се у [docs/direct-to-gpu.md](../direct-to-gpu.md).
 
 <a id="how-it-works"></a>
+
 ## Како ради
 
 1. **Сегментација.** safetensors датотека се дели на заглавље, сваки тензор и евентуалне
@@ -191,6 +190,7 @@ vllm serve /path/to/model_dir --load-format cow \
    датотека упоређује се са BLAKE3 хешом целе датотеке. Детаљи: [docs/format.md](../format.md).
 
 <a id="benchmarks"></a>
+
 ## Мерења перформанси
 
 Уштеда зависи од садржаја. Типични резултати без губитака по dtype: BF16 тежине уштеде
@@ -200,6 +200,7 @@ vllm serve /path/to/model_dir --load-format cow \
 напомене и команде за репродукцију: [docs/benchmarks.md](../benchmarks.md).
 
 <a id="safety-model"></a>
+
 ## Модел безбедности
 
 - Извори се током учитавања отварају само за читање.
@@ -215,6 +216,7 @@ vllm serve /path/to/model_dir --load-format cow \
 - Нема мрежног приступа нити аутоматског преузимања било чега.
 
 <a id="documentation"></a>
+
 ## Документација
 
 | Документ | Садржај |
@@ -227,6 +229,7 @@ vllm serve /path/to/model_dir --load-format cow \
 | [docs/languages.md](../languages.md) | преводи |
 
 <a id="contributing"></a>
+
 ## Допринос
 
 Issues и pull request-ови су добродошли. Држите измене малим и фокусираним, додајте тестове
@@ -235,6 +238,7 @@ Issues и pull request-ови су добродошли. Држите измен
 тестове, issues или pull request-ове.
 
 <a id="license"></a>
+
 ## Лиценца
 
 Двојна лиценца: AGPL-3.0-only или комерцијална лиценца (погледајте

@@ -1,13 +1,4 @@
-<div align="center">
-<pre>
- ██████╗ ██████╗ ██╗    ██╗
-██╔════╝██╔═══██╗██║    ██║
-██║     ██║   ██║██║ █╗ ██║
-██║     ██║   ██║██║███╗██║
-╚██████╗╚██████╔╝╚███╔███╔╝
- ╚═════╝ ╚═════╝  ╚══╝╚══╝ 
-</pre>
-</div>
+<p align="center"><img src="../assets/cow-banner.svg" alt="COW" width="318"></p>
 
 <div align="center">
 
@@ -26,6 +17,7 @@
 </div>
 
 <a id="introduction"></a>
+
 ## Bevezetés
 
 A modellsúly-fájlok nagyok, és egy olyan gép, amely több checkpointot, finomhangolt és
@@ -47,6 +39,7 @@ eszköz, a `cowctl`, amely ezeket a fájlokat tömör, tartalomcímzett tároló
   közvetlenül a GPU-memóriába töltheti anélkül, hogy előbb kitömörített másolatot írna a lemezre.
 
 <a id="highlights"></a>
+
 ## Főbb jellemzők
 
 - Azonos tenzorok pontos deduplikációja fájlok, checkpointok és modellek között.
@@ -62,6 +55,7 @@ eszköz, a `cowctl`, amely ezeket a fájlokat tömör, tartalomcímzett tároló
 - Egy vLLM betöltésiformátum-bővítmény (`--load-format cow`), amely a streaming útvonalra épül.
 
 <a id="quick-start"></a>
+
 ## Gyors kezdés
 
 ```bash
@@ -90,12 +84,13 @@ magad töröld, ha elégedett vagy a tárolóval, vagy használd a `tree-release
 másolaton, hogy azt a tárolóval való ellenőrzés után ismét eltávolítsd.
 
 <a id="install"></a>
+
 ## Telepítés
 
 Stabil Rust eszközlánc szükséges.
 
 ```bash
-git clone <repository-url> cow && cd cow
+git clone https://github.com/mdmurphy822/COW cow && cd cow
 cargo build --release                     # target/release/cowctl
 cargo install --path crates/cow --bin cowctl
 ```
@@ -111,6 +106,7 @@ pip install ./python
 A bővítmény pip nélküli telepítéséhez lásd a [Közvetlenül a GPU-ra](../direct-to-gpu.md) részt.
 
 <a id="command-line"></a>
+
 ## Parancssor
 
 `cowctl <store-dir> <command> <args...>`
@@ -132,6 +128,7 @@ Kilépési kódok: 0 siker, 1 hiba, 3 elutasítva, 4 nincs tárolva. Teljes refe
 [docs/cli.md](../cli.md).
 
 <a id="library"></a>
+
 ## Könyvtár
 
 ```rust
@@ -152,6 +149,7 @@ felszabadítását, a teljes fákra vonatkozó megfelelőket, az ellenőrzött s
 (`safetensors_header`). Lásd: [docs/library.md](../library.md).
 
 <a id="direct-to-gpu"></a>
+
 ## Közvetlenül a GPU-ra
 
 Az inferenciamotor általában a lemezről olvassa a súlyfájlokat, ami azt jelenti, hogy a tömörített
@@ -171,13 +169,14 @@ A lépésről lépésre útmutató, a Rust-recept más motorokhoz és a hibaelh�
 [docs/direct-to-gpu.md](../direct-to-gpu.md) fájlban található.
 
 <a id="how-it-works"></a>
+
 ## Hogyan működik
 
 1. **Szegmentálás.** A safetensors fájl a fejlécre, az egyes tenzorokra, valamint az esetleges
    kitöltésre és záró bájtokra oszlik. A 16 MiB-nál nagyobb tenzorok sorhatárokon darabokra
    vágódnak. A nem safetensors fájl egyetlen típus nélküli szegmens.
 2. **Pontos dedup.** Minden szegmens BLAKE3 hash-t kap. A tárolóban már meglévő szegmenst
-   (azonos bájtok, azonos dtype) nem írja újra, fájlokon és fákon át sem.
+   (azonos bájtok, azonos dtype) csak egyszer írja ki, akkor is, ha több fájlban vagy fában szerepel.
 3. **Síkokra bontás.** A többbájtos dtype-ok bájtsíkokra oszlanak, így az alacsony entrópiájú
    mezők (BF16 és F32 kitevők) elválnak a zajos mantisszabitektől.
 4. **Entrópiakódolás.** A síkokat négysávos, statikus táblás rANS kódoló kódolja, vagy tárolt
@@ -188,6 +187,7 @@ A lépésről lépésre útmutató, a Rust-recept más motorokhoz és a hibaelh�
    streamelt fájlt összevet a teljes fájl BLAKE3 hash-ével. Részletek: [docs/format.md](../format.md).
 
 <a id="benchmarks"></a>
+
 ## Teljesítménymérések
 
 A megtakarítás a tartalomtól függ. Tipikus veszteségmentes eredmények dtype szerint: a BF16 súlyok
@@ -198,6 +198,7 @@ tenzorokon, összességében nagyjából 29%-ot takarított meg. Módszer, megje
 reprodukciós parancsok: [docs/benchmarks.md](../benchmarks.md).
 
 <a id="safety-model"></a>
+
 ## Biztonsági modell
 
 - A forrásokat a betöltés során csak olvasásra nyitja meg.
@@ -213,6 +214,7 @@ reprodukciós parancsok: [docs/benchmarks.md](../benchmarks.md).
 - Nincs hálózati hozzáférés, és semmit nem tölt le automatikusan.
 
 <a id="documentation"></a>
+
 ## Dokumentáció
 
 | Dokumentum | Tartalom |
@@ -225,6 +227,7 @@ reprodukciós parancsok: [docs/benchmarks.md](../benchmarks.md).
 | [docs/languages.md](../languages.md) | fordítások |
 
 <a id="contributing"></a>
+
 ## Közreműködés
 
 A hibajelentéseket (issue) és a pull requesteket szívesen fogadjuk. Tartsd a változtatásokat kicsinek és
@@ -233,6 +236,7 @@ fókuszáltnak, adj hozzá kizárólag szintetikus adatot használó teszteket, 
 adatokat tesztekbe, hibajelentésekbe vagy pull requestekbe.
 
 <a id="license"></a>
+
 ## Licenc
 
 Kettős licenc: AGPL-3.0-only vagy kereskedelmi licenc (lásd:

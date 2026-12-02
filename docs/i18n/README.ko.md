@@ -1,13 +1,4 @@
-<div align="center">
-<pre>
- ██████╗ ██████╗ ██╗    ██╗
-██╔════╝██╔═══██╗██║    ██║
-██║     ██║   ██║██║ █╗ ██║
-██║     ██║   ██║██║███╗██║
-╚██████╗╚██████╔╝╚███╔███╔╝
- ╚═════╝ ╚═════╝  ╚══╝╚══╝ 
-</pre>
-</div>
+<p align="center"><img src="../assets/cow-banner.svg" alt="COW" width="318"></p>
 
 <div align="center">
 
@@ -83,7 +74,7 @@ cowctl "$STORE" tree-status /path/to/restored
 안정(stable) 버전의 Rust 툴체인이 필요합니다.
 
 ```bash
-git clone <repository-url> cow && cd cow
+git clone https://github.com/mdmurphy822/COW cow && cd cow
 cargo build --release                     # target/release/cowctl
 cargo install --path crates/cow --bin cowctl
 ```
@@ -143,7 +134,7 @@ fn main() -> cow::Result<()> {
 
 추론 엔진은 보통 디스크에서 가중치 파일을 읽으므로, 압축된 저장소를 먼저 두 번째 전체 사본으로 풀어야 합니다. 반면 COW는 각 파일의 검증된 바이트를 파일 순서대로 한 번에 텐서 하나씩, 장치로 업로드하는 쪽에 곧바로 스트리밍할 수 있습니다. 아무것도 추출되지 않고, 디스크를 두 번 쓰지 않으며, 콜드 부트가 압축 해제 단계를 기다리지 않습니다.
 
-저장소에는 이를 수행하는 vLLM 플러그인이 포함되어 있습니다.
+리포지토리에는 이를 수행하는 vLLM 플러그인이 포함되어 있습니다.
 
 ```bash
 vllm serve /path/to/model_dir --load-format cow \
@@ -157,7 +148,7 @@ vllm serve /path/to/model_dir --load-format cow \
 ## 동작 방식
 
 1. **세그먼트 분할.** safetensors 파일은 헤더, 각 텐서, 그리고 패딩이나 뒤따르는 바이트로 분할됩니다. 16 MiB보다 큰 텐서는 행 경계에서 청크로 잘립니다. safetensors가 아닌 파일은 타입이 없는 하나의 세그먼트가 됩니다.
-2. **정확한 중복 제거.** 각 세그먼트는 BLAKE3로 해시됩니다. 이미 저장소에 있는 세그먼트(같은 바이트, 같은 dtype)는 파일 간, 트리 간에도 다시 쓰이지 않습니다.
+2. **정확한 중복 제거.** 각 세그먼트는 BLAKE3로 해시됩니다. 이미 저장소에 있는 세그먼트(같은 바이트, 같은 dtype)는 여러 파일이나 트리에 나타나더라도 한 번만 쓰입니다.
 3. **플레인 분할.** 멀티바이트 dtype은 바이트 플레인으로 분할되어, 엔트로피가 낮은 필드(BF16과 F32의 지수)가 노이즈가 많은 가수 비트와 분리됩니다.
 4. **엔트로피 코딩.** 각 플레인은 4레인 정적 테이블 rANS 코더로 코딩되거나 저장된 바이트 그대로 유지됩니다. BF16 행렬은 컨텍스트 모델을 사용하며, 지수 플레인은 행 스케일 구간별로, 부호와 가수 플레인은 지수 값별로 코딩됩니다.
 5. **검증.** blob에는 체크섬이 있고 매니페스트에도 체크섬이 있으며, 디코딩된 모든 세그먼트는 기록된 해시와 비교되고, 복원되거나 스트리밍된 모든 파일은 파일 전체의 BLAKE3 해시와 비교됩니다. 자세한 내용: [docs/format.md](../format.md).

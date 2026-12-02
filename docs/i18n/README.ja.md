@@ -1,13 +1,4 @@
-<div align="center">
-<pre>
- ██████╗ ██████╗ ██╗    ██╗
-██╔════╝██╔═══██╗██║    ██║
-██║     ██║   ██║██║ █╗ ██║
-██║     ██║   ██║██║███╗██║
-╚██████╗╚██████╔╝╚███╔███╔╝
- ╚═════╝ ╚═════╝  ╚══╝╚══╝ 
-</pre>
-</div>
+<p align="center"><img src="../assets/cow-banner.svg" alt="COW" width="318"></p>
 
 <div align="center">
 
@@ -83,7 +74,7 @@ cowctl "$STORE" tree-status /path/to/restored
 安定版の Rust ツールチェーンが必要です。
 
 ```bash
-git clone <repository-url> cow && cd cow
+git clone https://github.com/mdmurphy822/COW cow && cd cow
 cargo build --release                     # target/release/cowctl
 cargo install --path crates/cow --bin cowctl
 ```
@@ -157,7 +148,7 @@ vllm serve /path/to/model_dir --load-format cow \
 ## 仕組み
 
 1. **セグメント化。** safetensors ファイルは、ヘッダー、各テンソル、およびパディングや末尾のバイトに分割されます。16 MiB より大きいテンソルは行境界でチャンクに切られます。safetensors でないファイルは、型なしの単一セグメントになります。
-2. **完全な重複排除。** 各セグメントは BLAKE3 でハッシュされます。ストアにすでにあるセグメント(同じバイト列、同じ dtype)は、ファイルをまたいでもツリーをまたいでも再度書き込まれません。
+2. **完全な重複排除。** 各セグメントは BLAKE3 でハッシュされます。ストアにすでにあるセグメント(同じバイト列、同じ dtype)は、複数のファイルやツリーに現れても 1 回だけ書き込まれます。
 3. **プレーン分割。** マルチバイト dtype はバイトプレーンに分割され、低エントロピーのフィールド(BF16 と F32 の指数部)がノイズの多い仮数ビットから分離されます。
 4. **エントロピー符号化。** 各プレーンは 4 レーンの静的テーブル rANS コーダーで符号化されるか、保存バイトのまま保持されます。BF16 行列ではコンテキストモデルを使い、指数プレーンは行スケールのビンごとに、符号と仮数のプレーンは指数値ごとに符号化します。
 5. **検証。** blob にはチェックサムがあり、マニフェストにもチェックサムがあります。復号されたすべてのセグメントは記録されたハッシュと比較され、復元またはストリーミングされたすべてのファイルはファイル全体の BLAKE3 ハッシュと比較されます。詳細: [docs/format.md](../format.md)。

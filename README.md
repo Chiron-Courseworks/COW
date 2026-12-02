@@ -1,13 +1,4 @@
-<div align="center">
-<pre>
- ██████╗ ██████╗ ██╗    ██╗
-██╔════╝██╔═══██╗██║    ██║
-██║     ██║   ██║██║ █╗ ██║
-██║     ██║   ██║██║███╗██║
-╚██████╗╚██████╔╝╚███╔███╔╝
- ╚═════╝ ╚═════╝  ╚══╝╚══╝ 
-</pre>
-</div>
+<p align="center"><img src="docs/assets/cow-banner.svg" alt="COW" width="318"></p>
 
 <div align="center">
 
@@ -91,7 +82,7 @@ copy to remove it again after it has been checked against the store.
 Requires a stable Rust toolchain.
 
 ```bash
-git clone <repository-url> cow && cd cow
+git clone https://github.com/mdmurphy822/COW cow && cd cow
 cargo build --release                     # target/release/cowctl
 cargo install --path crates/cow --bin cowctl
 ```
@@ -168,7 +159,7 @@ are in [docs/direct-to-gpu.md](docs/direct-to-gpu.md).
    padding or trailing bytes. Tensors larger than 16 MiB are cut into chunks on row
    boundaries. A file that is not safetensors is one untyped segment.
 2. **Exact dedup.** Each segment is hashed with BLAKE3. A segment already in the store
-   (same bytes, same dtype) is not written again, across files and across trees.
+   (same bytes, same dtype) is written only once, even when it appears in several files or trees.
 3. **Plane splitting.** Multi-byte dtypes are split into byte planes so that
    low-entropy fields (BF16 and F32 exponents) are separated from noisy mantissa bits.
 4. **Entropy coding.** Planes are coded with a four-lane static-table rANS coder or

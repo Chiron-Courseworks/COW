@@ -1,13 +1,4 @@
-<div align="center">
-<pre>
- ██████╗ ██████╗ ██╗    ██╗
-██╔════╝██╔═══██╗██║    ██║
-██║     ██║   ██║██║ █╗ ██║
-██║     ██║   ██║██║███╗██║
-╚██████╗╚██████╔╝╚███╔███╔╝
- ╚═════╝ ╚═════╝  ╚══╝╚══╝ 
-</pre>
-</div>
+<p align="center"><img src="../assets/cow-banner.svg" alt="COW" width="318"></p>
 
 <div align="center">
 
@@ -101,14 +92,14 @@ rimuoverla di nuovo dopo che è stata confrontata con l'archivio.
 Richiede una toolchain Rust stabile.
 
 ```bash
-git clone <repository-url> cow && cd cow
+git clone https://github.com/mdmurphy822/COW cow && cd cow
 cargo build --release                     # target/release/cowctl
 cargo install --path crates/cow --bin cowctl
 ```
 
 Per usare COW da un altro progetto Rust, dipendi dal crate `cow` in `crates/cow`.
 
-Il plugin vLLM è semplice Python:
+Il plugin vLLM è Python puro:
 
 ```bash
 pip install ./python
@@ -187,8 +178,8 @@ problemi si trovano in [docs/direct-to-gpu.md](../direct-to-gpu.md).
    eventuali byte di padding o finali. I tensori più grandi di 16 MiB vengono tagliati in blocchi
    sui confini di riga. Un file che non è safetensors costituisce un unico segmento non tipizzato.
 2. **Deduplicazione esatta.** Ogni segmento viene sottoposto a hash con BLAKE3. Un segmento già
-   presente nell'archivio (stessi byte, stesso dtype) non viene scritto di nuovo, tra file e tra
-   alberi.
+   presente nell'archivio (stessi byte, stesso dtype) viene scritto una sola volta, anche quando compare in
+   più file o alberi.
 3. **Suddivisione in piani.** I dtype multibyte vengono divisi in piani di byte in modo che i
    campi a bassa entropia (esponenti di BF16 e F32) siano separati dai bit rumorosi della
    mantissa.

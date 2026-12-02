@@ -1,13 +1,4 @@
-<div align="center">
-<pre>
- ██████╗ ██████╗ ██╗    ██╗
-██╔════╝██╔═══██╗██║    ██║
-██║     ██║   ██║██║ █╗ ██║
-██║     ██║   ██║██║███╗██║
-╚██████╗╚██████╔╝╚███╔███╔╝
- ╚═════╝ ╚═════╝  ╚══╝╚══╝ 
-</pre>
-</div>
+<p align="center"><img src="../assets/cow-banner.svg" alt="COW" width="318"></p>
 
 <div align="center">
 
@@ -83,7 +74,7 @@ cowctl "$STORE" tree-status /path/to/restored
 需要稳定版 Rust 工具链。
 
 ```bash
-git clone <repository-url> cow && cd cow
+git clone https://github.com/mdmurphy822/COW cow && cd cow
 cargo build --release                     # target/release/cowctl
 cargo install --path crates/cow --bin cowctl
 ```
@@ -157,7 +148,7 @@ vllm serve /path/to/model_dir --load-format cow \
 ## 工作原理
 
 1. **分段。** safetensors 文件被拆分为头部、每个张量，以及任何填充或尾部字节。大于 16 MiB 的张量按行边界切成块。非 safetensors 文件作为一个无类型的段。
-2. **精确去重。** 每个段用 BLAKE3 计算哈希。存储中已有的段（字节相同、dtype 相同）不会再次写入，跨文件、跨目录树均如此。
+2. **精确去重。** 每个段用 BLAKE3 计算哈希。存储中已有的段（字节相同、dtype 相同）只会写入一次，即使它出现在多个文件或多个目录树中。
 3. **平面拆分。** 多字节数据类型被拆分为字节平面，使低熵字段（BF16 和 F32 的指数）与噪声较大的尾数位分开。
 4. **熵编码。** 各平面使用四通道静态表 rANS 编码器编码，或按原样字节保存。BF16 矩阵使用上下文模型：指数平面按每行缩放分箱编码，符号与尾数平面按指数值编码。
 5. **校验。** blob 带有校验和，清单带有校验和，每个解码出的段都与其记录的哈希比对，每个还原或流式传输的文件都与其整文件 BLAKE3 哈希比对。详情：[docs/format.md](../format.md)。

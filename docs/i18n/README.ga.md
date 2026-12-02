@@ -1,13 +1,4 @@
-<div align="center">
-<pre>
- ██████╗ ██████╗ ██╗    ██╗
-██╔════╝██╔═══██╗██║    ██║
-██║     ██║   ██║██║ █╗ ██║
-██║     ██║   ██║██║███╗██║
-╚██████╗╚██████╔╝╚███╔███╔╝
- ╚═════╝ ╚═════╝  ╚══╝╚══╝ 
-</pre>
-</div>
+<p align="center"><img src="../assets/cow-banner.svg" alt="COW" width="318"></p>
 
 <div align="center">
 
@@ -26,10 +17,11 @@
 </div>
 
 <a id="introduction"></a>
+
 ## Réamhrá
 
 Is mór iad comhaid meáchan samhlacha, agus caitheann meaisín a choinníonn go leor seicphointí,
-mionchoigeartuithe agus leaganacha chandamaithe an chuid is mó dá dhiosca ar bheart a athrá nó a
+mionchoigeartuithe agus leaganacha chandamaithe an chuid is mó dá dhiosca ar bhearta a athrá nó a
 iompraíonn beagán faisnéise. Is leabharlann Rust agus uirlis líne ordaithe, `cowctl`, é COW
 (Compressed Open Weights) a stórálann na comhaid sin i stór dlúth seolta-ar-ábhar agus a thugann
 ar ais iad **beart ar bheart**.
@@ -47,6 +39,7 @@ ar ais iad **beart ar bheart**.
   go díreach i gcuimhne an GPU gan cóip dhíchomhbhrúite a scríobh chuig an diosca ar dtús.
 
 <a id="highlights"></a>
+
 ## Príomhghnéithe
 
 - Dídhúbláil chruinn tensor comhionann ar fud comhad, seicphointí agus samhlacha.
@@ -62,6 +55,7 @@ ar ais iad **beart ar bheart**.
 - Breiseán formáid luchtaithe vLLM (`--load-format cow`) atá bunaithe ar an gcosán sruthaithe.
 
 <a id="quick-start"></a>
+
 ## Tosú tapa
 
 ```bash
@@ -90,12 +84,13 @@ tú féin nuair a bheidh tú sásta leis an stór, nó úsáid `tree-release` ar
 bhaint arís tar éis é a sheiceáil i gcoinne an stóir.
 
 <a id="install"></a>
+
 ## Suiteáil
 
 Teastaíonn slabhra uirlisí Rust cobhsaí.
 
 ```bash
-git clone <repository-url> cow && cd cow
+git clone https://github.com/mdmurphy822/COW cow && cd cow
 cargo build --release                     # target/release/cowctl
 cargo install --path crates/cow --bin cowctl
 ```
@@ -111,6 +106,7 @@ pip install ./python
 Féach [Díreach chuig an GPU](../direct-to-gpu.md) chun an breiseán a shuiteáil gan pip.
 
 <a id="command-line"></a>
+
 ## Líne ordaithe
 
 `cowctl <store-dir> <command> <args...>`
@@ -132,6 +128,7 @@ Cóid scoir: 0 rath, 1 earráid, 3 diúltaithe, 4 gan stóráil. Tagairt iomlán
 [docs/cli.md](../cli.md).
 
 <a id="library"></a>
+
 ## Leabharlann
 
 ```rust
@@ -152,6 +149,7 @@ agus fionnachtain ó chlár-roinn amháin (`safetensors_header`). Féach
 [docs/library.md](../library.md).
 
 <a id="direct-to-gpu"></a>
+
 ## Díreach chuig an GPU
 
 Léann inneall tátail comhaid meáchan ón diosca de ghnáth, rud a chiallaíonn go gcaithfear an stór
@@ -171,10 +169,11 @@ Tá an t-oideas céim ar chéim, an t-oideas Rust d'inneall eile agus tábla fad
 [docs/direct-to-gpu.md](../direct-to-gpu.md).
 
 <a id="how-it-works"></a>
+
 ## Conas a oibríonn sé
 
 1. **Deighilt.** Roinntear comhad safetensors ina chlár-roinn, gach tensor, agus aon phadáil nó
-   bearta tuislithe. Gearrtar tensors níos mó ná 16 MiB ina sraitheanna ag teorainneacha sraithe.
+   bearta deiridh. Gearrtar tensors níos mó ná 16 MiB ina mblúirí ag teorainneacha sraithe.
    Is deighilt amháin gan chineál é comhad nach safetensors é.
 2. **Dídhúbláil chruinn.** Déantar gach deighilt a hashú le BLAKE3. Ní scríobhtar deighilt atá ann
    cheana sa stór (na bearta céanna, an dtype céanna) arís, ar fud comhad agus crann.
@@ -189,6 +188,7 @@ Tá an t-oideas céim ar chéim, an t-oideas Rust d'inneall eile agus tábla fad
    sruthaithe a chur i gcomparáid lena hais BLAKE3 comhaid iomláin. Sonraí: [docs/format.md](../format.md).
 
 <a id="benchmarks"></a>
+
 ## Tagarmharcanna
 
 Braitheann an coigilteas ar an ábhar. Torthaí tipiciúla gan chaillteanas de réir dtype: sábhálann
@@ -199,6 +199,7 @@ eatarthu thart ar 29% san iomlán. Modh, rabhaidh agus orduithe atáirgthe:
 [docs/benchmarks.md](../benchmarks.md).
 
 <a id="safety-model"></a>
+
 ## Samhail sábháilteachta
 
 - Osclaítear foinsí sa mhód léite amháin le linn ionghlactha.
@@ -214,6 +215,7 @@ eatarthu thart ar 29% san iomlán. Modh, rabhaidh agus orduithe atáirgthe:
 - Níl aon rochtain líonra ann agus ní íoslódáiltear aon rud go huathoibríoch.
 
 <a id="documentation"></a>
+
 ## Doiciméadacht
 
 | Doiciméad | Ábhar |
@@ -226,6 +228,7 @@ eatarthu thart ar 29% san iomlán. Modh, rabhaidh agus orduithe atáirgthe:
 | [docs/languages.md](../languages.md) | aistriúcháin |
 
 <a id="contributing"></a>
+
 ## Rannchuidiú
 
 Fáiltear roimh fhadhbanna (issues) agus iarratais tarraingthe (pull requests). Coinnigh na hathruithe beag agus
@@ -234,6 +237,7 @@ dírithe, cuir tástálacha leis nach n-úsáideann ach sonraí sintéiseacha, a
 isteach i dtástálacha, fadhbanna ná iarratais tarraingthe.
 
 <a id="license"></a>
+
 ## Ceadúnas
 
 Dé-cheadúnaithe faoi AGPL-3.0-only nó faoi cheadúnas tráchtála (féach

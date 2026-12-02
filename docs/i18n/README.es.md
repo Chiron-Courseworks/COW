@@ -1,13 +1,4 @@
-<div align="center">
-<pre>
- ██████╗ ██████╗ ██╗    ██╗
-██╔════╝██╔═══██╗██║    ██║
-██║     ██║   ██║██║ █╗ ██║
-██║     ██║   ██║██║███╗██║
-╚██████╗╚██████╔╝╚███╔███╔╝
- ╚═════╝ ╚═════╝  ╚══╝╚══╝ 
-</pre>
-</div>
+<p align="center"><img src="../assets/cow-banner.svg" alt="COW" width="318"></p>
 
 <div align="center">
 
@@ -83,7 +74,7 @@ La ingesta solo lee el origen; nunca lo modifica ni lo elimina. Borra los origin
 Requiere una cadena de herramientas de Rust estable.
 
 ```bash
-git clone <repository-url> cow && cd cow
+git clone https://github.com/mdmurphy822/COW cow && cd cow
 cargo build --release                     # target/release/cowctl
 cargo install --path crates/cow --bin cowctl
 ```
@@ -157,7 +148,7 @@ La receta paso a paso, la receta en Rust para otros motores y una tabla de resol
 ## Cómo funciona
 
 1. **Segmentación.** Un archivo safetensors se divide en su cabecera, cada tensor y cualquier relleno o byte final. Los tensores de más de 16 MiB se cortan en fragmentos en los límites de fila. Un archivo que no es safetensors es un único segmento sin tipo.
-2. **Deduplicación exacta.** Cada segmento se hashea con BLAKE3. Un segmento que ya está en el almacén (mismos bytes, mismo dtype) no se vuelve a escribir, ni entre archivos ni entre árboles.
+2. **Deduplicación exacta.** Cada segmento se hashea con BLAKE3. Un segmento que ya está en el almacén (mismos bytes, mismo dtype) se escribe una sola vez, incluso cuando aparece en varios archivos o árboles.
 3. **División en planos.** Los dtypes multibyte se dividen en planos de bytes para separar los campos de baja entropía (los exponentes de BF16 y F32) de los bits ruidosos de la mantisa.
 4. **Codificación entrópica.** Los planos se codifican con un codificador rANS de tabla estática de cuatro carriles o se conservan como bytes almacenados. Las matrices BF16 usan un modelo de contexto: el plano de exponentes se codifica por intervalo de escala de fila, y el plano de signo y mantisa, por valor de exponente.
 5. **Verificación.** Los blobs llevan una suma de comprobación, los manifiestos llevan una suma de comprobación, cada segmento decodificado se compara con su hash registrado y cada archivo restaurado o transmitido se compara con su hash BLAKE3 del archivo completo. Detalles: [docs/format.md](../format.md).

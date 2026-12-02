@@ -1,13 +1,4 @@
-<div align="center">
-<pre>
- ██████╗ ██████╗ ██╗    ██╗
-██╔════╝██╔═══██╗██║    ██║
-██║     ██║   ██║██║ █╗ ██║
-██║     ██║   ██║██║███╗██║
-╚██████╗╚██████╔╝╚███╔███╔╝
- ╚═════╝ ╚═════╝  ╚══╝╚══╝ 
-</pre>
-</div>
+<p align="center"><img src="../assets/cow-banner.svg" alt="COW" width="318"></p>
 
 <div align="center">
 
@@ -99,7 +90,7 @@ vůči úložišti znovu odstranili.
 Vyžaduje stabilní toolchain Rustu.
 
 ```bash
-git clone <repository-url> cow && cd cow
+git clone https://github.com/mdmurphy822/COW cow && cd cow
 cargo build --release                     # target/release/cowctl
 cargo install --path crates/cow --bin cowctl
 ```
@@ -184,7 +175,7 @@ Postup krok za krokem, recept v Rustu pro jiné enginy a tabulka řešení potí
    zarovnávací nebo koncové bajty. Tenzory větší než 16 MiB se řežou na bloky na hranicích řádků.
    Soubor, který není safetensors, je jeden netypovaný segment.
 2. **Přesná deduplikace.** Každý segment se zahashuje pomocí BLAKE3. Segment, který už je v
-   úložišti (stejné bajty, stejný dtype), se znovu nezapisuje, napříč soubory i stromy.
+   úložišti (stejné bajty, stejný dtype), zapíše se jen jednou, i když se vyskytuje ve více souborech nebo stromech.
 3. **Rozdělení na roviny.** Vícebajtové dtypy se rozdělí na bajtové roviny, aby pole s nízkou
    entropií (exponenty BF16 a F32) byla oddělena od zašuměných bitů mantisy.
 4. **Entropické kódování.** Roviny se kódují čtyřproudým kodérem rANS se statickou tabulkou nebo

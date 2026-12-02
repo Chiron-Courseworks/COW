@@ -1,13 +1,4 @@
-<div align="center">
-<pre>
- ██████╗ ██████╗ ██╗    ██╗
-██╔════╝██╔═══██╗██║    ██║
-██║     ██║   ██║██║ █╗ ██║
-██║     ██║   ██║██║███╗██║
-╚██████╗╚██████╔╝╚███╔███╔╝
- ╚═════╝ ╚═════╝  ╚══╝╚══╝ 
-</pre>
-</div>
+<p align="center"><img src="../assets/cow-banner.svg" alt="COW" width="318"></p>
 
 <div align="center">
 
@@ -101,7 +92,7 @@ novamente depois de verificada face ao armazenamento.
 Requer uma toolchain Rust estável.
 
 ```bash
-git clone <repository-url> cow && cd cow
+git clone https://github.com/mdmurphy822/COW cow && cd cow
 cargo build --release                     # target/release/cowctl
 cargo install --path crates/cow --bin cowctl
 ```
@@ -187,7 +178,7 @@ problemas estão em [docs/direct-to-gpu.md](../direct-to-gpu.md).
    quaisquer bytes de preenchimento ou finais. Os tensores com mais de 16 MiB são cortados em
    blocos nos limites das linhas. Um ficheiro que não seja safetensors é um único segmento sem tipo.
 2. **Deduplicação exata.** Cada segmento é processado com BLAKE3. Um segmento já presente no
-   armazenamento (mesmos bytes, mesmo dtype) não é escrito de novo, entre ficheiros e entre árvores.
+   armazenamento (mesmos bytes, mesmo dtype) é escrito apenas uma vez, mesmo que apareça em vários ficheiros ou árvores.
 3. **Separação em planos.** Os dtypes de vários bytes são separados em planos de bytes, de modo
    que os campos de baixa entropia (expoentes de BF16 e F32) fiquem separados dos bits ruidosos
    da mantissa.
@@ -252,7 +243,7 @@ passam. Não inclua pesos de modelos reais nem dados privados em testes, issues 
 
 ## Licença
 
-Licenciado em dupla licença, AGPL-3.0-only ou uma licença comercial (consulte
+Sob dupla licença: AGPL-3.0-only ou uma licença comercial (consulte
 [LICENSE](../../LICENSE) e [COMMERCIAL-LICENSE.md](../../COMMERCIAL-LICENSE.md)).
 Copyright 2026 Matthew D. Murphy. As licenças comerciais são emitidas através da
 Chiron Courseworks (https://chironcourseworks.com).

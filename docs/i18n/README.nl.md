@@ -1,13 +1,4 @@
-<div align="center">
-<pre>
- ██████╗ ██████╗ ██╗    ██╗
-██╔════╝██╔═══██╗██║    ██║
-██║     ██║   ██║██║ █╗ ██║
-██║     ██║   ██║██║███╗██║
-╚██████╗╚██████╔╝╚███╔███╔╝
- ╚═════╝ ╚═════╝  ╚══╝╚══╝ 
-</pre>
-</div>
+<p align="center"><img src="../assets/cow-banner.svg" alt="COW" width="318"></p>
 
 <div align="center">
 
@@ -100,7 +91,7 @@ die weer te verwijderen nadat hij met de opslag is vergeleken.
 Vereist een stabiele Rust-toolchain.
 
 ```bash
-git clone <repository-url> cow && cd cow
+git clone https://github.com/mdmurphy822/COW cow && cd cow
 cargo build --release                     # target/release/cowctl
 cargo install --path crates/cow --bin cowctl
 ```
@@ -186,8 +177,8 @@ staan in [docs/direct-to-gpu.md](../direct-to-gpu.md).
    opvul- of afsluitende bytes. Tensoren groter dan 16 MiB worden op rijgrenzen in brokken
    gesneden. Een bestand dat geen safetensors is, vormt één ongetypeerd segment.
 2. **Exacte deduplicatie.** Elk segment wordt gehasht met BLAKE3. Een segment dat al in de opslag
-   staat (dezelfde bytes, hetzelfde dtype) wordt niet opnieuw geschreven, over bestanden en bomen
-   heen.
+   staat (dezelfde bytes, hetzelfde dtype) wordt maar één keer geschreven, ook als het in meerdere
+   bestanden of bomen voorkomt.
 3. **Vlakopsplitsing.** Multi-byte-dtypes worden in byte-vlakken gesplitst, zodat velden met lage
    entropie (BF16- en F32-exponenten) gescheiden worden van ruisige mantissabits.
 4. **Entropiecodering.** Vlakken worden gecodeerd met een rANS-codeerder met statische tabel en vier

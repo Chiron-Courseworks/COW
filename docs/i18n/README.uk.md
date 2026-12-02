@@ -1,13 +1,4 @@
-<div align="center">
-<pre>
- ██████╗ ██████╗ ██╗    ██╗
-██╔════╝██╔═══██╗██║    ██║
-██║     ██║   ██║██║ █╗ ██║
-██║     ██║   ██║██║███╗██║
-╚██████╗╚██████╔╝╚███╔███╔╝
- ╚═════╝ ╚═════╝  ╚══╝╚══╝ 
-</pre>
-</div>
+<p align="center"><img src="../assets/cow-banner.svg" alt="COW" width="318"></p>
 
 <div align="center">
 
@@ -26,6 +17,7 @@
 </div>
 
 <a id="introduction"></a>
+
 ## Вступ
 
 Файли ваг моделей великі, і на машині, де зберігається кілька чекпойнтів, донавчених
@@ -47,6 +39,7 @@
   завантажувати ваги просто в пам'ять GPU, не записуючи попередньо розпаковану копію на диск.
 
 <a id="highlights"></a>
+
 ## Основні можливості
 
 - Точна дедуплікація однакових тензорів між файлами, чекпойнтами й моделями.
@@ -63,6 +56,7 @@
   шляху.
 
 <a id="quick-start"></a>
+
 ## Швидкий старт
 
 ```bash
@@ -91,12 +85,13 @@ cowctl "$STORE" tree-status /path/to/restored
 видобутої копії, щоб знову видалити її після звірки зі сховищем.
 
 <a id="install"></a>
+
 ## Встановлення
 
 Потрібен стабільний набір інструментів Rust.
 
 ```bash
-git clone <repository-url> cow && cd cow
+git clone https://github.com/mdmurphy822/COW cow && cd cow
 cargo build --release                     # target/release/cowctl
 cargo install --path crates/cow --bin cowctl
 ```
@@ -113,6 +108,7 @@ pip install ./python
 Про встановлення плагіна без pip див. [Напряму в GPU](../direct-to-gpu.md).
 
 <a id="command-line"></a>
+
 ## Командний рядок
 
 `cowctl <store-dir> <command> <args...>`
@@ -134,6 +130,7 @@ pip install ./python
 [docs/cli.md](../cli.md).
 
 <a id="library"></a>
+
 ## Бібліотека
 
 ```rust
@@ -149,11 +146,12 @@ fn main() -> cow::Result<()> {
 ```
 
 Крейт також надає завантаження, видобування, перепакування та вивільнення окремих файлів,
-аналоги для цілих дерев, перевірювану потокову передачу (`stream_tree_file`,
+аналоги для цілих дерев, перевірену потокову передачу (`stream_tree_file`,
 `stream_safetensors`) та виявлення лише за заголовком (`safetensors_header`). Див.
 [docs/library.md](../library.md).
 
 <a id="direct-to-gpu"></a>
+
 ## Напряму в GPU
 
 Рушій інференсу зазвичай читає файли ваг з диска, а отже, стиснене сховище спершу потрібно
@@ -173,6 +171,7 @@ vllm serve /path/to/model_dir --load-format cow \
 наведені в [docs/direct-to-gpu.md](../direct-to-gpu.md).
 
 <a id="how-it-works"></a>
+
 ## Як це працює
 
 1. **Сегментація.** Файл safetensors розбивається на заголовок, кожен тензор і будь-які байти
@@ -193,6 +192,7 @@ vllm serve /path/to/model_dir --load-format cow \
    [docs/format.md](../format.md).
 
 <a id="benchmarks"></a>
+
 ## Бенчмарки
 
 Економія залежить від вмісту. Типові результати без втрат за dtype: ваги BF16 заощаджують
@@ -203,6 +203,7 @@ vllm serve /path/to/model_dir --load-format cow \
 відтворення: [docs/benchmarks.md](../benchmarks.md).
 
 <a id="safety-model"></a>
+
 ## Модель безпеки
 
 - Джерела відкриваються лише для читання під час завантаження.
@@ -218,6 +219,7 @@ vllm serve /path/to/model_dir --load-format cow \
 - Немає мережевого доступу й немає автоматичного завантаження будь-чого.
 
 <a id="documentation"></a>
+
 ## Документація
 
 | Документ | Зміст |
@@ -230,6 +232,7 @@ vllm serve /path/to/model_dir --load-format cow \
 | [docs/languages.md](../languages.md) | переклади |
 
 <a id="contributing"></a>
+
 ## Участь у розробці
 
 Issues і pull request вітаються. Робіть зміни невеликими й цілеспрямованими, додавайте тести,
@@ -238,6 +241,7 @@ Issues і pull request вітаються. Робіть зміни невели�
 issues або pull request.
 
 <a id="license"></a>
+
 ## Ліцензія
 
 Подвійне ліцензування: AGPL-3.0-only або комерційна ліцензія (див.

@@ -1,13 +1,4 @@
-<div align="center">
-<pre>
- ██████╗ ██████╗ ██╗    ██╗
-██╔════╝██╔═══██╗██║    ██║
-██║     ██║   ██║██║ █╗ ██║
-██║     ██║   ██║██║███╗██║
-╚██████╗╚██████╔╝╚███╔███╔╝
- ╚═════╝ ╚═════╝  ╚══╝╚══╝ 
-</pre>
-</div>
+<p align="center"><img src="../assets/cow-banner.svg" alt="COW" width="318"></p>
 
 <div align="center">
 
@@ -26,6 +17,7 @@
 </div>
 
 <a id="introduction"></a>
+
 ## Introduktion
 
 Filer med modelvægte er store, og en maskine, der gemmer flere checkpoints, finjusteringer
@@ -47,6 +39,7 @@ lager og giver dem tilbage **byte for byte**.
   indlæse vægte direkte i GPU-hukommelsen uden først at skrive en dekomprimeret kopi til disken.
 
 <a id="highlights"></a>
+
 ## Hovedpunkter
 
 - Eksakt deduplikering af identiske tensorer på tværs af filer, checkpoints og modeller.
@@ -62,6 +55,7 @@ lager og giver dem tilbage **byte for byte**.
 - Et vLLM-plugin til indlæsningsformat (`--load-format cow`) bygget på streaming-stien.
 
 <a id="quick-start"></a>
+
 ## Kom godt i gang
 
 ```bash
@@ -90,12 +84,13 @@ når du er tilfreds med lageret, eller brug `tree-release` på en udpakket kopi 
 fjerne den igen, efter at den er kontrolleret mod lageret.
 
 <a id="install"></a>
+
 ## Installation
 
 Kræver en stabil Rust-toolchain.
 
 ```bash
-git clone <repository-url> cow && cd cow
+git clone https://github.com/mdmurphy822/COW cow && cd cow
 cargo build --release                     # target/release/cowctl
 cargo install --path crates/cow --bin cowctl
 ```
@@ -111,6 +106,7 @@ pip install ./python
 Se [Direkte til GPU](../direct-to-gpu.md) for at installere pluginet uden pip.
 
 <a id="command-line"></a>
+
 ## Kommandolinje
 
 `cowctl <store-dir> <command> <args...>`
@@ -132,6 +128,7 @@ Afslutningskoder: 0 succes, 1 fejl, 3 afvist, 4 ikke gemt. Fuld reference:
 [docs/cli.md](../cli.md).
 
 <a id="library"></a>
+
 ## Bibliotek
 
 ```rust
@@ -152,10 +149,11 @@ tilsvarende funktioner for hele træer, verificeret streaming (`stream_tree_file
 [docs/library.md](../library.md).
 
 <a id="direct-to-gpu"></a>
+
 ## Direkte til GPU
 
 En inferensmotor læser normalt vægtfiler fra disken, hvilket betyder, at det komprimerede
-lager først skal pakkes ud til en fuld kopi mere. COW kan i stedet streame de
+lager først skal pakkes ud til en anden fuld kopi. COW kan i stedet streame de
 verificerede bytes fra hver fil i filens rækkefølge, én tensor ad gangen, til det, der
 uploader dem til enheden. Intet udpakkes, disken bruges ikke to gange, og koldstart
 venter ikke på et udpakningstrin.
@@ -171,13 +169,14 @@ Trin-for-trin-opskriften, Rust-opskriften til andre motorer og en tabel til fejl
 findes i [docs/direct-to-gpu.md](../direct-to-gpu.md).
 
 <a id="how-it-works"></a>
+
 ## Sådan fungerer det
 
 1. **Segmentering.** En safetensors-fil opdeles i sin header, hver tensor og eventuel
    udfyldning eller afsluttende bytes. Tensorer større end 16 MiB skæres i bidder på
    rækkegrænser. En fil, der ikke er safetensors, er ét utypet segment.
 2. **Eksakt dedup.** Hvert segment hashes med BLAKE3. Et segment, der allerede findes i
-   lageret (samme bytes, samme dtype), skrives ikke igen, på tværs af filer og træer.
+   lageret (samme bytes, samme dtype), skrives kun én gang, selv når det forekommer i flere filer eller træer.
 3. **Planopdeling.** Dtypes med flere bytes opdeles i byte-planer, så felter med
    lav entropi (BF16- og F32-eksponenter) adskilles fra støjende mantissebits.
 4. **Entropikodning.** Planer kodes med en rANS-koder med fire baner og statiske tabeller
@@ -188,6 +187,7 @@ findes i [docs/direct-to-gpu.md](../direct-to-gpu.md).
    sammenlignes med sin BLAKE3-hash for hele filen. Detaljer: [docs/format.md](../format.md).
 
 <a id="benchmarks"></a>
+
 ## Benchmarks
 
 Besparelserne afhænger af indholdet. Typiske tabsfrie resultater pr. dtype: BF16-vægte sparer
@@ -198,6 +198,7 @@ omkring 29 % samlet set. Metode, forbehold og kommandoer til reproduktion:
 [docs/benchmarks.md](../benchmarks.md).
 
 <a id="safety-model"></a>
+
 ## Sikkerhedsmodel
 
 - Kilder åbnes skrivebeskyttet under indlæsning.
@@ -213,6 +214,7 @@ omkring 29 % samlet set. Metode, forbehold og kommandoer til reproduktion:
 - Der er ingen netværksadgang og ingen automatisk download af noget som helst.
 
 <a id="documentation"></a>
+
 ## Dokumentation
 
 | Dokument | Indhold |
@@ -225,6 +227,7 @@ omkring 29 % samlet set. Metode, forbehold og kommandoer til reproduktion:
 | [docs/languages.md](../languages.md) | oversættelser |
 
 <a id="contributing"></a>
+
 ## Bidrag
 
 Issues og pull requests er velkomne. Hold ændringer små og fokuserede, tilføj tests, der
@@ -232,6 +235,7 @@ kun bruger syntetiske data, og sørg for, at `cargo fmt`, `cargo clippy` og test
 Medtag ikke rigtige modelvægte eller private data i tests, issues eller pull requests.
 
 <a id="license"></a>
+
 ## Licens
 
 Dobbeltlicenseret under AGPL-3.0-only eller en kommerciel licens (se

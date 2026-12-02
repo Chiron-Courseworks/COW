@@ -1,13 +1,4 @@
-<div align="center">
-<pre>
- ██████╗ ██████╗ ██╗    ██╗
-██╔════╝██╔═══██╗██║    ██║
-██║     ██║   ██║██║ █╗ ██║
-██║     ██║   ██║██║███╗██║
-╚██████╗╚██████╔╝╚███╔███╔╝
- ╚═════╝ ╚═════╝  ╚══╝╚══╝ 
-</pre>
-</div>
+<p align="center"><img src="../assets/cow-banner.svg" alt="COW" width="318"></p>
 
 <div align="center">
 
@@ -26,6 +17,7 @@
 </div>
 
 <a id="introduction"></a>
+
 ## Ievads
 
 Modeļu svaru faili ir lieli, un iekārta, kas glabā vairākus kontrolpunktus, precizētos modeļus
@@ -38,7 +30,7 @@ failus kompaktā, pēc satura adresētā krātuvē un atdod tos **baitu pa baita
   un katrā straumē.
 - **Tikai lokāli.** Krātuve ir parastu failu direktorija. COW neatver tīkla savienojumus un
   neko nelejupielādē.
-- **Kļūme aizver.** Trūkstošs blobs, bojāts segments, nepareiza kontrolsumma vai jaucējkoda
+- **Kļūmes gadījumā aizver.** Trūkstošs blobs, bojāts segments, nepareiza kontrolsumma vai jaucējkoda
   neatbilstība ir kļūda, nevis kluss aizstājējs. Atjaunošana raksta pagaidu failā vai direktorijā
   un pārdēvē to vietā tikai pēc pārbaudes.
 - **Izvilkta kopija nav vajadzīga.** Tos pašus pārbaudītos baitus var straumēt patērētājam
@@ -46,6 +38,7 @@ failus kompaktā, pēc satura adresētā krātuvē un atdod tos **baitu pa baita
   tieši GPU atmiņā, vispirms neierakstot diskā izpakotu kopiju.
 
 <a id="highlights"></a>
+
 ## Galvenās iezīmes
 
 - Identisku tensoru precīza deduplicēšana starp failiem, kontrolpunktiem un modeļiem.
@@ -61,6 +54,7 @@ failus kompaktā, pēc satura adresētā krātuvē un atdod tos **baitu pa baita
 - vLLM ielādes formāta spraudnis (`--load-format cow`), kas balstīts uz straumēšanas ceļu.
 
 <a id="quick-start"></a>
+
 ## Ātrā sākšana
 
 ```bash
@@ -89,17 +83,18 @@ kad esat apmierināti ar krātuvi, vai izmantojiet `tree-release` uz izvilktas k
 atkal noņemtu pēc tam, kad tā pārbaudīta pret krātuvi.
 
 <a id="install"></a>
+
 ## Instalēšana
 
 Nepieciešams stabils Rust rīkkopums.
 
 ```bash
-git clone <repository-url> cow && cd cow
+git clone https://github.com/mdmurphy822/COW cow && cd cow
 cargo build --release                     # target/release/cowctl
 cargo install --path crates/cow --bin cowctl
 ```
 
-Lai izmantotu COW no cita Rust projekta, pievienojiet atkarībā crate `cow` no `crates/cow`.
+Lai izmantotu COW no cita Rust projekta, pievienojiet atkarību no crate `cow` no `crates/cow`.
 
 vLLM spraudnis ir vienkāršs Python:
 
@@ -110,6 +105,7 @@ pip install ./python
 Skatiet [Tieši uz GPU](../direct-to-gpu.md), lai instalētu spraudni bez pip.
 
 <a id="command-line"></a>
+
 ## Komandrinda
 
 `cowctl <store-dir> <command> <args...>`
@@ -131,6 +127,7 @@ Izejas kodi: 0 sekmīgi, 1 kļūda, 3 noraidīts, 4 nav saglabāts. Pilna atsauc
 [docs/cli.md](../cli.md).
 
 <a id="library"></a>
+
 ## Bibliotēka
 
 ```rust
@@ -151,6 +148,7 @@ atbilstošās darbības veseliem kokiem, pārbaudītu straumēšanu (`stream_tre
 [docs/library.md](../library.md).
 
 <a id="direct-to-gpu"></a>
+
 ## Tieši uz GPU
 
 Secināšanas dzinējs parasti nolasa svaru failus no diska, kas nozīmē, ka saspiestā krātuve
@@ -169,13 +167,14 @@ Soli pa solim apraksts, Rust apraksts citiem dzinējiem un problēmu novēršana
 failā [docs/direct-to-gpu.md](../direct-to-gpu.md).
 
 <a id="how-it-works"></a>
+
 ## Kā tas darbojas
 
 1. **Segmentēšana.** Safetensors fails tiek sadalīts galvenē, katrā tensorā un jebkurā
-   papildinājumā vai noslēguma baitos. Tensori, kas lielāki par 16 MiB, tiek sagriezti
+   pildījumā vai noslēguma baitos. Tensori, kas lielāki par 16 MiB, tiek sagriezti
    gabalos pie rindu robežām. Fails, kas nav safetensors, ir viens netipizēts segments.
 2. **Precīza dedup.** Katram segmentam tiek aprēķināts BLAKE3 jaucējkods. Segments, kas jau ir
-   krātuvē (tie paši baiti, tas pats dtype), netiek rakstīts atkārtoti, ne starp failiem, ne starp kokiem.
+   krātuvē (tie paši baiti, tas pats dtype), netiek rakstīts atkārtoti arī starp failiem un kokiem.
 3. **Sadalīšana plaknēs.** Daudzbaitu dtype tiek sadalīti baitu plaknēs, lai zemas entropijas
    lauki (BF16 un F32 eksponenti) tiktu atdalīti no trokšņainajiem mantisas bitiem.
 4. **Entropijas kodēšana.** Plaknes tiek kodētas ar četru joslu statisko tabulu rANS kodētāju vai
@@ -186,6 +185,7 @@ failā [docs/direct-to-gpu.md](../direct-to-gpu.md).
    salīdzināts ar tā visa faila BLAKE3 jaucējkodu. Detaļas: [docs/format.md](../format.md).
 
 <a id="benchmarks"></a>
+
 ## Veiktspējas testi
 
 Ietaupījums atkarīgs no satura. Tipiski rezultāti bez zudumiem pēc dtype: BF16 svari ietaupa
@@ -196,6 +196,7 @@ kopumā ietaupīja aptuveni 29%. Metode, piezīmes un reproducēšanas komandas:
 [docs/benchmarks.md](../benchmarks.md).
 
 <a id="safety-model"></a>
+
 ## Drošības modelis
 
 - Avoti ielasīšanas laikā tiek atvērti tikai lasīšanai.
@@ -211,6 +212,7 @@ kopumā ietaupīja aptuveni 29%. Metode, piezīmes un reproducēšanas komandas:
 - Nav piekļuves tīklam un nekas netiek lejupielādēts automātiski.
 
 <a id="documentation"></a>
+
 ## Dokumentācija
 
 | Dokuments | Saturs |
@@ -223,6 +225,7 @@ kopumā ietaupīja aptuveni 29%. Metode, piezīmes un reproducēšanas komandas:
 | [docs/languages.md](../languages.md) | tulkojumi |
 
 <a id="contributing"></a>
+
 ## Līdzdalība
 
 Problēmu pieteikumi (issues) un izmaiņu pieprasījumi (pull requests) ir laipni gaidīti. Saglabājiet izmaiņas nelielas un
@@ -231,6 +234,7 @@ mērķtiecīgas, pievienojiet testus, kas izmanto tikai sintētiskus datus, un p
 testos, problēmu pieteikumos vai izmaiņu pieprasījumos.
 
 <a id="license"></a>
+
 ## Licence
 
 Divējāda licence: AGPL-3.0-only vai komerciāla licence (skatiet

@@ -1,13 +1,4 @@
-<div align="center">
-<pre>
- ██████╗ ██████╗ ██╗    ██╗
-██╔════╝██╔═══██╗██║    ██║
-██║     ██║   ██║██║ █╗ ██║
-██║     ██║   ██║██║███╗██║
-╚██████╗╚██████╔╝╚███╔███╔╝
- ╚═════╝ ╚═════╝  ╚══╝╚══╝ 
-</pre>
-</div>
+<p align="center"><img src="../assets/cow-banner.svg" alt="COW" width="318"></p>
 
 <div align="center">
 
@@ -26,6 +17,7 @@
 </div>
 
 <a id="introduction"></a>
+
 ## Sissejuhatus
 
 Mudelikaalude failid on suured ning masin, mis hoiab mitut kontrollpunkti, peenhäälestust
@@ -47,6 +39,7 @@ tagasi **bait baidi haaval**.
   kaalud laadida otse GPU mällu, kirjutamata kõigepealt lahtipakitud koopiat kettale.
 
 <a id="highlights"></a>
+
 ## Olulisemad omadused
 
 - Identsete tensorite täpne deduplitseerimine failide, kontrollpunktide ja mudelite vahel.
@@ -63,6 +56,7 @@ tagasi **bait baidi haaval**.
 - vLLM-i laadimisvormingu plugin (`--load-format cow`), mis põhineb voogedastuse teel.
 
 <a id="quick-start"></a>
+
 ## Kiirstart
 
 ```bash
@@ -91,12 +85,13 @@ ise, kui hoidlaga rahule jääd, või kasuta lahtipakitud koopial käsku `tree-r
 pärast hoidlaga võrdlemist uuesti eemaldada.
 
 <a id="install"></a>
+
 ## Paigaldus
 
 Vajab stabiilset Rusti tööriistaketti.
 
 ```bash
-git clone <repository-url> cow && cd cow
+git clone https://github.com/mdmurphy822/COW cow && cd cow
 cargo build --release                     # target/release/cowctl
 cargo install --path crates/cow --bin cowctl
 ```
@@ -112,6 +107,7 @@ pip install ./python
 Plugina paigaldamise kohta ilma pip-ita vaata jaotist [Otse GPU-sse](../direct-to-gpu.md).
 
 <a id="command-line"></a>
+
 ## Käsurida
 
 `cowctl <store-dir> <command> <args...>`
@@ -133,6 +129,7 @@ Väljumiskoodid: 0 õnnestus, 1 viga, 3 keeldutud, 4 pole salvestatud. Täielik 
 [docs/cli.md](../cli.md).
 
 <a id="library"></a>
+
 ## Teek
 
 ```rust
@@ -153,6 +150,7 @@ vastavaid funktsioone tervetele puudele, kontrollitud voogedastust (`stream_tree
 [docs/library.md](../library.md).
 
 <a id="direct-to-gpu"></a>
+
 ## Otse GPU-sse
 
 Järeldusmootor loeb kaalufaile tavaliselt kettalt, mis tähendab, et pakitud hoidla tuleb
@@ -161,7 +159,7 @@ faili kontrollitud baidid faili järjekorras, ühe tensori kaupa, sellele, mis n
 seadmesse üles laeb. Midagi ei pakita lahti, ketast ei kasutata kaks korda ja külmkäivitus
 ei oota lahtipakkimise sammu.
 
-Hoidla sisaldab vLLM-i pluginat, mis seda teeb:
+Repositoorium sisaldab vLLM-i pluginat, mis seda teeb:
 
 ```bash
 vllm serve /path/to/model_dir --load-format cow \
@@ -172,13 +170,14 @@ Samm-sammuline juhend, Rusti juhend teiste mootorite jaoks ja tõrkeotsingu tabe
 failis [docs/direct-to-gpu.md](../direct-to-gpu.md).
 
 <a id="how-it-works"></a>
+
 ## Kuidas see töötab
 
 1. **Segmenteerimine.** Safetensors-fail jaotatakse päiseks, igaks tensoriks ning
    täiteks või lõpubaitideks. Tensorid, mis on suuremad kui 16 MiB, lõigatakse tükkideks
    reapiiridel. Fail, mis pole safetensors, on üks tüüpimata segment.
 2. **Täpne dedup.** Iga segmendi räsi arvutatakse BLAKE3-ga. Segmenti, mis on hoidlas
-   juba olemas (samad baidid, sama andmetüüp), ei kirjutata uuesti, ei failide ega puude vahel.
+   juba olemas (samad baidid, sama andmetüüp), ei kirjutata uuesti ka failide ja puude vahel.
 3. **Plaanideks jagamine.** Mitmebaidised andmetüübid jagatakse baidiplaanideks, nii et
    madala entroopiaga väljad (BF16 ja F32 eksponendid) eraldatakse mürarikastest
    mantissibittidest.
@@ -191,6 +190,7 @@ failis [docs/direct-to-gpu.md](../direct-to-gpu.md).
    voogedastatud faili võrreldakse selle terve faili BLAKE3 räsiga. Üksikasjad: [docs/format.md](../format.md).
 
 <a id="benchmarks"></a>
+
 ## Võrdlustestid
 
 Kokkuhoid sõltub sisust. Tüüpilised kadudeta tulemused andmetüübi järgi: BF16 kaalud säästavad
@@ -201,6 +201,7 @@ kokku umbes 29%. Meetod, märkused ja reprodutseerimiskäsud:
 [docs/benchmarks.md](../benchmarks.md).
 
 <a id="safety-model"></a>
+
 ## Turvamudel
 
 - Allikad avatakse sisselugemise ajal ainult lugemiseks.
@@ -209,13 +210,14 @@ kokku umbes 29%. Meetod, märkused ja reprodutseerimiskäsud:
 - Lahtipakkimine keeldub kirjutamast mittetühja sihtkohta.
 - Vabastamine ja ümberpakkimine keelduvad tegutsemast, kui nad ei suuda tõestada, et hoidla
   sisaldab asjaomaseid baite, ning ütlevad, milline fail nad peatas.
-- Puu teid ja sümlinkide sihtmärke valideeritakse; lingid peavad olema suhtelised ja jääma
-  puu sisse, ning seadmesõlmed, sokklid ja fifod lükatakse tagasi.
+- Puu teekonnad ja sümlinkide sihtmärgid valideeritakse; lingid peavad olema suhtelised ja jääma
+  puu sisse, ning seadmesõlmed, pesad ja fifod lükatakse tagasi.
 - Voog on kehtiv ainult siis, kui kutse tagastab õnnestumise. Tarbija peab kõik saadu
   kõrvale heitma, kui voog teatab veast.
 - Võrgujuurdepääsu pole ja midagi ei laeta automaatselt alla.
 
 <a id="documentation"></a>
+
 ## Dokumentatsioon
 
 | Dokument | Sisu |
@@ -228,6 +230,7 @@ kokku umbes 29%. Meetod, märkused ja reprodutseerimiskäsud:
 | [docs/languages.md](../languages.md) | tõlked |
 
 <a id="contributing"></a>
+
 ## Kaasalöömine
 
 Probleemiraportid (issues) ja tõmbepäringud (pull requests) on teretulnud. Hoia muudatused väikesed ja
@@ -236,9 +239,10 @@ fokusseeritud, lisa teste, mis kasutavad ainult sünteetilisi andmeid, ning veen
 testidesse, probleemiraportitesse ega tõmbepäringutesse.
 
 <a id="license"></a>
+
 ## Litsents
 
 Kahe litsentsiga: AGPL-3.0-only või kommertslitsents (vt
 [LICENSE](../../LICENSE) ja [COMMERCIAL-LICENSE.md](../../COMMERCIAL-LICENSE.md)).
-Copyright 2026 Matthew D. Murphy. Kommertslitsentse väljastab
+Copyright 2026 Matthew D. Murphy. Kommertslitsentsid väljastab
 Chiron Courseworks (https://chironcourseworks.com).

@@ -1,13 +1,4 @@
-<div align="center">
-<pre>
- ██████╗ ██████╗ ██╗    ██╗
-██╔════╝██╔═══██╗██║    ██║
-██║     ██║   ██║██║ █╗ ██║
-██║     ██║   ██║██║███╗██║
-╚██████╗╚██████╔╝╚███╔███╔╝
- ╚═════╝ ╚═════╝  ╚══╝╚══╝ 
-</pre>
-</div>
+<p align="center"><img src="../assets/cow-banner.svg" alt="COW" width="318"></p>
 
 <div align="center">
 
@@ -99,7 +90,7 @@ uklonili nakon što je provjerena u odnosu na spremište.
 Zahtijeva stabilan Rust toolchain.
 
 ```bash
-git clone <repository-url> cow && cd cow
+git clone https://github.com/mdmurphy822/COW cow && cd cow
 cargo build --release                     # target/release/cowctl
 cargo install --path crates/cow --bin cowctl
 ```
@@ -184,7 +175,7 @@ u [docs/direct-to-gpu.md](../direct-to-gpu.md).
    bajtove popune ili završne bajtove. Tenzori veći od 16 MiB režu se na dijelove na granicama
    redaka. Datoteka koja nije safetensors jedan je netipizirani segment.
 2. **Točna deduplikacija.** Svaki segment hashira se BLAKE3-om. Segment koji je već u spremištu
-   (isti bajtovi, isti dtype) ne zapisuje se ponovno, među datotekama i među stablima.
+   (isti bajtovi, isti dtype) zapisuje se samo jednom, čak i ako se pojavljuje u više datoteka ili stabala.
 3. **Razdvajanje na ravnine.** Višebajtni dtypeovi dijele se na bajtne ravnine tako da su polja
    niske entropije (eksponenti BF16 i F32) odvojena od šumnih bitova mantise.
 4. **Entropijsko kodiranje.** Ravnine se kodiraju četverotračnim rANS koderom sa statičkom

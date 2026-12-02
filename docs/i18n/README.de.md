@@ -1,13 +1,4 @@
-<div align="center">
-<pre>
- ██████╗ ██████╗ ██╗    ██╗
-██╔════╝██╔═══██╗██║    ██║
-██║     ██║   ██║██║ █╗ ██║
-██║     ██║   ██║██║███╗██║
-╚██████╗╚██████╔╝╚███╔███╔╝
- ╚═════╝ ╚═════╝  ╚══╝╚══╝ 
-</pre>
-</div>
+<p align="center"><img src="../assets/cow-banner.svg" alt="COW" width="318"></p>
 
 <div align="center">
 
@@ -90,7 +81,7 @@ cowctl "$STORE" tree-extract my-models /path/to/restored
 cowctl "$STORE" tree-status /path/to/restored
 ```
 
-Das Einlesen liest die Quelle nur; es verändert oder entfernt sie nie. Löschen Sie die Originale
+Das Einlesen liest nur die Quelle; es verändert oder entfernt sie nie. Löschen Sie die Originale
 selbst, sobald Sie mit dem Speicher zufrieden sind, oder verwenden Sie `tree-release` auf einer
 extrahierten Kopie, um sie nach dem Abgleich mit dem Speicher wieder zu entfernen.
 
@@ -101,7 +92,7 @@ extrahierten Kopie, um sie nach dem Abgleich mit dem Speicher wieder zu entferne
 Erfordert eine stabile Rust-Toolchain.
 
 ```bash
-git clone <repository-url> cow && cd cow
+git clone https://github.com/mdmurphy822/COW cow && cd cow
 cargo build --release                     # target/release/cowctl
 cargo install --path crates/cow --bin cowctl
 ```
@@ -187,8 +178,8 @@ Fehlerbehebungstabelle finden Sie in [docs/direct-to-gpu.md](../direct-to-gpu.md
    Füll- oder Schlussbytes zerlegt. Tensoren über 16 MiB werden an Zeilengrenzen in Blöcke
    geschnitten. Eine Datei, die kein safetensors ist, bildet ein einzelnes untypisiertes Segment.
 2. **Exakte Deduplizierung.** Jedes Segment wird mit BLAKE3 gehasht. Ein Segment, das bereits im
-   Speicher liegt (gleiche Bytes, gleicher Dtype), wird nicht erneut geschrieben, über Dateien und
-   Bäume hinweg.
+   Speicher liegt (gleiche Bytes, gleicher Dtype), wird nur einmal geschrieben, auch wenn es in mehreren
+   Dateien oder Bäumen vorkommt.
 3. **Ebenenaufteilung.** Mehrbyte-Dtypes werden in Byte-Ebenen zerlegt, sodass Felder mit
    niedriger Entropie (BF16- und F32-Exponenten) von verrauschten Mantissenbits getrennt werden.
 4. **Entropiecodierung.** Die Ebenen werden mit einem vierspurigen rANS-Coder mit statischer
@@ -206,7 +197,7 @@ Fehlerbehebungstabelle finden Sie in [docs/direct-to-gpu.md](../direct-to-gpu.md
 
 Die Einsparungen hängen vom Inhalt ab. Typische verlustfreie Ergebnisse je Dtype: BF16-Gewichte
 sparen etwa 34 %, FP8 (E4M3) etwa 17-18 %, F32-Checkpoints etwa 19 %, gepackte FP4- und
-GGUF-quantisierte Dateien etwa 3-5 %, und Tensoren, die sich Checkpoints teilen, werden nur einmal
+GGUF-quantisierte Dateien etwa 3-5 %, und Tensoren, die sich mehrere Checkpoints teilen, werden nur einmal
 gespeichert. Eine gemischte Sammlung von mehreren hundert GB, in der viele Modelle Tensoren
 teilen, sparte insgesamt etwa 29 %. Methode, Einschränkungen und Befehle zur Reproduktion:
 [docs/benchmarks.md](../benchmarks.md).

@@ -1,13 +1,4 @@
-<div align="center">
-<pre>
- ██████╗ ██████╗ ██╗    ██╗
-██╔════╝██╔═══██╗██║    ██║
-██║     ██║   ██║██║ █╗ ██║
-██║     ██║   ██║██║███╗██║
-╚██████╗╚██████╔╝╚███╔███╔╝
- ╚═════╝ ╚═════╝  ╚══╝╚══╝ 
-</pre>
-</div>
+<p align="center"><img src="../assets/cow-banner.svg" alt="COW" width="318"></p>
 
 <div align="center">
 
@@ -26,6 +17,7 @@
 </div>
 
 <a id="introduction"></a>
+
 ## Úvod
 
 Súbory s váhami modelov sú veľké a počítač, ktorý uchováva viacero checkpointov,
@@ -47,6 +39,7 @@ adresovaného obsahom a vracajú ich **bajt po bajte**.
   váhy priamo do pamäte GPU bez toho, aby sa najprv na disk zapísala rozbalená kópia.
 
 <a id="highlights"></a>
+
 ## Hlavné vlastnosti
 
 - Presná deduplikácia identických tenzorov naprieč súbormi, checkpointmi a modelmi.
@@ -62,6 +55,7 @@ adresovaného obsahom a vracajú ich **bajt po bajte**.
 - Plugin formátu načítania pre vLLM (`--load-format cow`) postavený na streamovacej ceste.
 
 <a id="quick-start"></a>
+
 ## Rýchly štart
 
 ```bash
@@ -90,12 +84,13 @@ budete s úložiskom spokojní, alebo použite `tree-release` na extrahovanú k�
 overení voči úložisku opäť odstránila.
 
 <a id="install"></a>
+
 ## Inštalácia
 
 Vyžaduje stabilný toolchain Rustu.
 
 ```bash
-git clone <repository-url> cow && cd cow
+git clone https://github.com/mdmurphy822/COW cow && cd cow
 cargo build --release                     # target/release/cowctl
 cargo install --path crates/cow --bin cowctl
 ```
@@ -112,6 +107,7 @@ pip install ./python
 Inštaláciu pluginu bez pipu nájdete v [Priamo na GPU](../direct-to-gpu.md).
 
 <a id="command-line"></a>
+
 ## Príkazový riadok
 
 `cowctl <store-dir> <command> <args...>`
@@ -133,6 +129,7 @@ Návratové kódy: 0 úspech, 1 chyba, 3 odmietnuté, 4 neuložené. Úplná ref
 [docs/cli.md](../cli.md).
 
 <a id="library"></a>
+
 ## Knižnica
 
 ```rust
@@ -153,6 +150,7 @@ súborov, ekvivalenty pre celé stromy, overený streaming (`stream_tree_file`,
 [docs/library.md](../library.md).
 
 <a id="direct-to-gpu"></a>
+
 ## Priamo na GPU
 
 Inferenčný engine zvyčajne číta súbory s váhami z disku, čo znamená, že komprimované
@@ -172,13 +170,14 @@ Postup krok za krokom, recept v Ruste pre ďalšie enginy a tabuľka riešenia p
 [docs/direct-to-gpu.md](../direct-to-gpu.md).
 
 <a id="how-it-works"></a>
+
 ## Ako to funguje
 
 1. **Segmentácia.** Súbor safetensors sa rozdelí na hlavičku, jednotlivé tenzory a prípadné
    výplňové alebo koncové bajty. Tenzory väčšie ako 16 MiB sa režú na bloky na hraniciach
    riadkov. Súbor, ktorý nie je safetensors, tvorí jeden netypovaný segment.
 2. **Presná deduplikácia.** Každý segment sa hashuje pomocou BLAKE3. Segment, ktorý už je v
-   úložisku (rovnaké bajty, rovnaký dtype), sa nezapisuje znova, naprieč súbormi aj stromami.
+   úložisku (rovnaké bajty, rovnaký dtype), zapíše sa iba raz, aj keď sa vyskytuje vo viacerých súboroch alebo stromoch.
 3. **Delenie na roviny.** Viacbajtové dtype sa rozdelia na bajtové roviny, aby sa polia s
    nízkou entropiou (exponenty BF16 a F32) oddelili od zašumených bitov mantisy.
 4. **Entropické kódovanie.** Roviny sa kódujú štvorpruhovým rANS kodérom so statickými
@@ -190,6 +189,7 @@ Postup krok za krokom, recept v Ruste pre ďalšie enginy a tabuľka riešenia p
    súbor sa porovná s hashom BLAKE3 celého súboru. Podrobnosti: [docs/format.md](../format.md).
 
 <a id="benchmarks"></a>
+
 ## Benchmarky
 
 Úspora závisí od obsahu. Typické bezstratové výsledky podľa dtype: váhy BF16 ušetria asi
@@ -199,6 +199,7 @@ kolekcia niekoľkých stoviek GB, v ktorej mnohé modely zdieľajú tenzory, uš
 asi 29 %. Metóda, upozornenia a príkazy na reprodukciu: [docs/benchmarks.md](../benchmarks.md).
 
 <a id="safety-model"></a>
+
 ## Bezpečnostný model
 
 - Zdroje sa pri načítaní otvárajú iba na čítanie.
@@ -214,6 +215,7 @@ asi 29 %. Metóda, upozornenia a príkazy na reprodukciu: [docs/benchmarks.md](.
 - Neexistuje žiadny sieťový prístup ani automatické sťahovanie čohokoľvek.
 
 <a id="documentation"></a>
+
 ## Dokumentácia
 
 | Dokument | Obsah |
@@ -226,6 +228,7 @@ asi 29 %. Metóda, upozornenia a príkazy na reprodukciu: [docs/benchmarks.md](.
 | [docs/languages.md](../languages.md) | preklady |
 
 <a id="contributing"></a>
+
 ## Príspevky
 
 Issues a pull requesty sú vítané. Zmeny udržujte malé a cielené, pridávajte testy, ktoré
@@ -234,6 +237,7 @@ testovacia sada. Do testov, issues ani pull requestov nezahŕňajte skutočné v
 súkromné dáta.
 
 <a id="license"></a>
+
 ## Licencia
 
 Duálna licencia: AGPL-3.0-only alebo komerčná licencia (pozrite

@@ -1,13 +1,4 @@
-<div align="center">
-<pre>
- ██████╗ ██████╗ ██╗    ██╗
-██╔════╝██╔═══██╗██║    ██║
-██║     ██║   ██║██║ █╗ ██║
-██║     ██║   ██║██║███╗██║
-╚██████╗╚██████╔╝╚███╔███╔╝
- ╚═════╝ ╚═════╝  ╚══╝╚══╝ 
-</pre>
-</div>
+<p align="center"><img src="../assets/cow-banner.svg" alt="COW" width="318"></p>
 
 <div align="center">
 
@@ -101,7 +92,7 @@ ponownie usunąć po sprawdzeniu względem magazynu.
 Wymaga stabilnego toolchaina Rust.
 
 ```bash
-git clone <repository-url> cow && cd cow
+git clone https://github.com/mdmurphy822/COW cow && cd cow
 cargo build --release                     # target/release/cowctl
 cargo install --path crates/cow --bin cowctl
 ```
@@ -187,8 +178,8 @@ znajdują się w [docs/direct-to-gpu.md](../direct-to-gpu.md).
    dopełnienia lub końcowe. Tensory większe niż 16 MiB są cięte na fragmenty na granicach wierszy.
    Plik, który nie jest safetensors, stanowi jeden segment bez typu.
 2. **Dokładna deduplikacja.** Każdy segment jest haszowany algorytmem BLAKE3. Segment już obecny w
-   magazynie (te same bajty, ten sam dtype) nie jest zapisywany ponownie, między plikami i
-   drzewami.
+   magazynie (te same bajty, ten sam dtype) jest zapisywany tylko raz, nawet gdy występuje w wielu
+   plikach lub drzewach.
 3. **Rozdzielanie na płaszczyzny.** Wielobajtowe typy dtype są rozdzielane na płaszczyzny bajtów,
    tak aby pola o niskiej entropii (wykładniki BF16 i F32) były oddzielone od zaszumionych bitów
    mantysy.
@@ -207,7 +198,7 @@ znajdują się w [docs/direct-to-gpu.md](../direct-to-gpu.md).
 Oszczędności zależą od zawartości. Typowe wyniki bezstratne według dtype: wagi BF16 oszczędzają
 około 34%, FP8 (E4M3) około 17-18%, checkpointy F32 około 19%, spakowane pliki FP4 i
 skwantyzowane GGUF około 3-5%, a tensory współdzielone między checkpointami są przechowywane
-jednokrotnie. Mieszana kolekcja licząca kilkaset GB, w której wiele modeli współdzieli tensory,
+tylko raz. Mieszana kolekcja licząca kilkaset GB, w której wiele modeli współdzieli tensory,
 zaoszczędziła łącznie około 29%. Metoda, zastrzeżenia i polecenia do odtworzenia wyników:
 [docs/benchmarks.md](../benchmarks.md).
 

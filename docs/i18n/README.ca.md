@@ -1,13 +1,4 @@
-<div align="center">
-<pre>
- ██████╗ ██████╗ ██╗    ██╗
-██╔════╝██╔═══██╗██║    ██║
-██║     ██║   ██║██║ █╗ ██║
-██║     ██║   ██║██║███╗██║
-╚██████╗╚██████╔╝╚███╔███╔╝
- ╚═════╝ ╚═════╝  ╚══╝╚══╝ 
-</pre>
-</div>
+<p align="center"><img src="../assets/cow-banner.svg" alt="COW" width="318"></p>
 
 <div align="center">
 
@@ -26,6 +17,7 @@
 </div>
 
 <a id="introduction"></a>
+
 ## Introducció
 
 Els fitxers de pesos de model són grans, i una màquina que conserva diversos punts de control
@@ -49,6 +41,7 @@ magatzem compacte adreçat per contingut i els retorna **byte per byte**.
   una còpia descomprimida.
 
 <a id="highlights"></a>
+
 ## Punts destacats
 
 - Deduplicació exacta de tensors idèntics entre fitxers, checkpoints i models.
@@ -65,6 +58,7 @@ magatzem compacte adreçat per contingut i els retorna **byte per byte**.
   streaming.
 
 <a id="quick-start"></a>
+
 ## Inici ràpid
 
 ```bash
@@ -93,12 +87,13 @@ els originals quan estigueu satisfets amb el magatzem, o feu servir `tree-releas
 còpia extreta per tornar-la a eliminar un cop comprovada amb el magatzem.
 
 <a id="install"></a>
+
 ## Instal·lació
 
 Requereix una cadena d'eines de Rust estable.
 
 ```bash
-git clone <repository-url> cow && cd cow
+git clone https://github.com/mdmurphy822/COW cow && cd cow
 cargo build --release                     # target/release/cowctl
 cargo install --path crates/cow --bin cowctl
 ```
@@ -115,6 +110,7 @@ pip install ./python
 Vegeu [Directament a la GPU](../direct-to-gpu.md) per instal·lar el connector sense pip.
 
 <a id="command-line"></a>
+
 ## Línia d'ordres
 
 `cowctl <store-dir> <command> <args...>`
@@ -125,7 +121,7 @@ Vegeu [Directament a la GPU](../direct-to-gpu.md) per instal·lar el connector s
 | `tree-extract <name> <dest> [--exclude-suffix <suf>]...` | reconstrueix un arbre, opcionalment parcial |
 | `tree-cat <name> <relpath>` | transmet un fitxer desat a stdout |
 | `tree-ls <name>` | llista fitxers i enllaços simbòlics |
-| `tree-has <name>` | surt amb 0 quan l'arbre és desat, 4 en cas contrari |
+| `tree-has <name>` | surt amb 0 quan l'arbre està desat, 4 en cas contrari |
 | `tree-status <dest>` | estat d'un arbre extret: clean / modified / repacked |
 | `tree-repack <dest>` | desa les edicions fetes en un arbre extret |
 | `tree-release <dest>` | elimina un arbre extret que està desat amb seguretat |
@@ -136,6 +132,7 @@ Codis de sortida: 0 èxit, 1 error, 3 rebutjat, 4 no desat. Referència completa
 [docs/cli.md](../cli.md).
 
 <a id="library"></a>
+
 ## Biblioteca
 
 ```rust
@@ -156,6 +153,7 @@ equivalents per a arbres sencers, el streaming verificat (`stream_tree_file`,
 [docs/library.md](../library.md).
 
 <a id="direct-to-gpu"></a>
+
 ## Directament a la GPU
 
 Un motor d'inferència normalment llegeix els fitxers de pesos del disc, cosa que vol dir que
@@ -175,14 +173,15 @@ La recepta pas a pas, la recepta de Rust per a altres motors i una taula de reso
 problemes són a [docs/direct-to-gpu.md](../direct-to-gpu.md).
 
 <a id="how-it-works"></a>
+
 ## Com funciona
 
 1. **Segmentació.** Un fitxer safetensors es divideix en la capçalera, cada tensor i els
    possibles bytes de farciment o finals. Els tensors més grans de 16 MiB es tallen en
    fragments als límits de fila. Un fitxer que no és safetensors és un sol segment sense tipus.
-2. **Deduplicació exacta.** Cada segment es calcula amb BLAKE3. Un segment que ja és al
-   magatzem (mateixos bytes, mateix dtype) no s'escriu de nou, ni entre fitxers ni entre
-   arbres.
+2. **Deduplicació exacta.** Cada segment se sotmet a un hash amb BLAKE3. Un segment que ja és al
+   magatzem (mateixos bytes, mateix dtype) només s'escriu una vegada, encara que aparegui en
+   diversos fitxers o arbres.
 3. **Divisió en plans.** Els dtype multibyte es divideixen en plans de bytes perquè els camps
    de baixa entropia (exponents de BF16 i F32) quedin separats dels bits sorollosos de la
    mantissa.
@@ -196,6 +195,7 @@ problemes són a [docs/direct-to-gpu.md](../direct-to-gpu.md).
    Detalls: [docs/format.md](../format.md).
 
 <a id="benchmarks"></a>
+
 ## Benchmarks
 
 L'estalvi depèn del contingut. Resultats típics sense pèrdua per dtype: els pesos BF16
@@ -207,6 +207,7 @@ diversos centenars de GB en què molts models comparteixen tensors va estalviar 
 [docs/benchmarks.md](../benchmarks.md).
 
 <a id="safety-model"></a>
+
 ## Model de seguretat
 
 - Els orígens s'obren només en lectura durant la ingesta.
@@ -223,6 +224,7 @@ diversos centenars de GB en què molts models comparteixen tensors va estalviar 
 - No hi ha accés a la xarxa ni cap descàrrega automàtica de res.
 
 <a id="documentation"></a>
+
 ## Documentació
 
 | Document | Contingut |
@@ -235,6 +237,7 @@ diversos centenars de GB en què molts models comparteixen tensors va estalviar 
 | [docs/languages.md](../languages.md) | traduccions |
 
 <a id="contributing"></a>
+
 ## Contribució
 
 Els issues i els pull requests són benvinguts. Manteniu els canvis petits i enfocats, afegiu
@@ -243,6 +246,7 @@ el conjunt de proves passen. No inclogueu pesos de model reals ni dades privades
 issues o pull requests.
 
 <a id="license"></a>
+
 ## Llicència
 
 Doble llicència: AGPL-3.0-only o una llicència comercial (vegeu

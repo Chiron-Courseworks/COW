@@ -1,13 +1,4 @@
-<div align="center">
-<pre>
- ██████╗ ██████╗ ██╗    ██╗
-██╔════╝██╔═══██╗██║    ██║
-██║     ██║   ██║██║ █╗ ██║
-██║     ██║   ██║██║███╗██║
-╚██████╗╚██████╔╝╚███╔███╔╝
- ╚═════╝ ╚═════╝  ╚══╝╚══╝ 
-</pre>
-</div>
+<p align="center"><img src="../assets/cow-banner.svg" alt="COW" width="318"></p>
 
 <div align="center">
 
@@ -31,7 +22,7 @@
 
 Файловете с тегла на модели са големи, а машина, която държи няколко checkpoint-а, fine-tune
 модела и квантизирани варианти, харчи по-голямата част от диска си за байтове, които се повтарят
-или носят малко информация. COW (Compressed Open Weights) е библиотека на Rust и инструмент за
+или носят малко информация. COW (Compressed Open Weights) е библиотека за Rust и инструмент за
 команден ред, `cowctl`, който съхранява тези файлове в компактно хранилище с адресиране по
 съдържание и ги връща **байт по байт**.
 
@@ -79,7 +70,7 @@ cowctl "$STORE" tree-ingest my-models /path/to/models
 # 3. Преглед на съхраненото
 cowctl "$STORE" tree-ls my-models
 
-# 4. Стрийминг на един съхранен файл и сравняването му с оригинала
+# 4. Стрийминг на един съхранен файл и сравняване с оригинала
 cowctl "$STORE" tree-cat my-models some/file.safetensors | b3sum
 b3sum /path/to/models/some/file.safetensors
 
@@ -99,7 +90,7 @@ cowctl "$STORE" tree-status /path/to/restored
 Изисква стабилен Rust toolchain.
 
 ```bash
-git clone <repository-url> cow && cd cow
+git clone https://github.com/mdmurphy822/COW cow && cd cow
 cargo build --release                     # target/release/cowctl
 cargo install --path crates/cow --bin cowctl
 ```
@@ -173,7 +164,7 @@ vllm serve /path/to/model_dir --load-format cow \
   --model-loader-extra-config '{"store": "/path/to/store", "cowctl": "/path/to/cowctl"}'
 ```
 
-Ръководството стъпка по стъпка, рецептата на Rust за други енджини и таблица за отстраняване на
+Ръководството стъпка по стъпка, рецептата за Rust при други енджини и таблица за отстраняване на
 неизправности са в [docs/direct-to-gpu.md](../direct-to-gpu.md).
 
 <a id="how-it-works"></a>

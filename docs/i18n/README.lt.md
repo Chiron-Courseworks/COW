@@ -1,13 +1,4 @@
-<div align="center">
-<pre>
- ██████╗ ██████╗ ██╗    ██╗
-██╔════╝██╔═══██╗██║    ██║
-██║     ██║   ██║██║ █╗ ██║
-██║     ██║   ██║██║███╗██║
-╚██████╗╚██████╔╝╚███╔███╔╝
- ╚═════╝ ╚═════╝  ╚══╝╚══╝ 
-</pre>
-</div>
+<p align="center"><img src="../assets/cow-banner.svg" alt="COW" width="318"></p>
 
 <div align="center">
 
@@ -26,6 +17,7 @@
 </div>
 
 <a id="introduction"></a>
+
 ## Įvadas
 
 Modelių svorių failai yra dideli, o įrenginys, laikantis kelis kontrolinius taškus, tikslinimus
@@ -47,10 +39,11 @@ juos **baitas į baitą**.
   tiesiai į GPU atmintį, pirma nerašydamas išskleistos kopijos į diską.
 
 <a id="highlights"></a>
+
 ## Pagrindinės savybės
 
 - Tikslus identiškų tensorių dedublikavimas tarp failų, kontrolinių taškų ir modelių.
-- Dtype atpažįstantis skaidymas į baitų plokštumas ir entropijos kodavimas (rANS) BF16, F16, F32 ir
+- Į dtype atsižvelgiantis skaidymas į baitų plokštumas ir entropijos kodavimas (rANS) BF16, F16, F32 ir
   kitiems daugiabaičiams dtype; konteksto modeliu pagrįstas kodavimas BF16 matricoms.
 - Veikia su bet kuriuo failu: safetensors failai skaidomi pagal tensorius, viskas kita (GGUF,
   JSON, tokenizeriai, tekstas) saugoma kaip vienas segmentas.
@@ -62,6 +55,7 @@ juos **baitas į baitą**.
 - vLLM įkėlimo formato papildinys (`--load-format cow`), sukurtas ant transliavimo kelio.
 
 <a id="quick-start"></a>
+
 ## Greita pradžia
 
 ```bash
@@ -90,12 +84,13 @@ kai būsite patenkinti saugykla, arba naudokite `tree-release` išskleistai kopi
 pašalintumėte po to, kai ji buvo patikrinta su saugykla.
 
 <a id="install"></a>
+
 ## Diegimas
 
 Reikalingas stabilus Rust įrankių rinkinys.
 
 ```bash
-git clone <repository-url> cow && cd cow
+git clone https://github.com/mdmurphy822/COW cow && cd cow
 cargo build --release                     # target/release/cowctl
 cargo install --path crates/cow --bin cowctl
 ```
@@ -111,6 +106,7 @@ pip install ./python
 Žr. [Tiesiai į GPU](../direct-to-gpu.md), kaip įdiegti papildinį be pip.
 
 <a id="command-line"></a>
+
 ## Komandų eilutė
 
 `cowctl <store-dir> <command> <args...>`
@@ -132,6 +128,7 @@ Išėjimo kodai: 0 sėkmė, 1 klaida, 3 atsisakyta, 4 nesaugoma. Pilna nuoroda:
 [docs/cli.md](../cli.md).
 
 <a id="library"></a>
+
 ## Biblioteka
 
 ```rust
@@ -152,6 +149,7 @@ atitinkamas ištisų medžių operacijas, patikrintą transliavimą (`stream_tre
 [docs/library.md](../library.md).
 
 <a id="direct-to-gpu"></a>
+
 ## Tiesiai į GPU
 
 Išvadų variklis paprastai skaito svorių failus iš disko, todėl suspaustą saugyklą pirma tenka
@@ -159,7 +157,7 @@ išpakuoti į antrą pilną kopiją. COW vietoj to gali transliuoti kiekvieno fa
 failo tvarka, po vieną tensorių, tam, kas juos įkelia į įrenginį. Niekas neišskleidžiama, diskas
 nenaudojamas du kartus, o šaltas paleidimas nelaukia išpakavimo žingsnio.
 
-Saugykloje yra vLLM papildinys, kuris tai daro:
+Repozitorijoje yra vLLM papildinys, kuris tai daro:
 
 ```bash
 vllm serve /path/to/model_dir --load-format cow \
@@ -170,13 +168,14 @@ Nuoseklus aprašas, Rust aprašas kitiems varikliams ir trikčių šalinimo lent
 [docs/direct-to-gpu.md](../direct-to-gpu.md).
 
 <a id="how-it-works"></a>
+
 ## Kaip tai veikia
 
 1. **Segmentavimas.** Safetensors failas skaidomas į antraštę, kiekvieną tensorių ir bet kokį
    užpildą ar baigiamuosius baitus. Didesni nei 16 MiB tensoriai pjaustomi gabalais eilučių
    ribose. Failas, kuris nėra safetensors, yra vienas netipizuotas segmentas.
-2. **Tikslus dedup.** Kiekvieno segmento maiša skaičiuojama BLAKE3. Segmentas, jau esantis
-   saugykloje (tie patys baitai, tas pats dtype), nerašomas iš naujo, nei tarp failų, nei tarp medžių.
+2. **Tikslus dedup.** Kiekvieno segmento maiša skaičiuojama BLAKE3 algoritmu. Segmentas, jau esantis
+   saugykloje (tie patys baitai, tas pats dtype), nerašomas iš naujo ir tarp failų, ir tarp medžių.
 3. **Skaidymas į plokštumas.** Daugiabaičiai dtype skaidomi į baitų plokštumas, kad mažos
    entropijos laukai (BF16 ir F32 eksponentės) būtų atskirti nuo triukšmingų mantisos bitų.
 4. **Entropijos kodavimas.** Plokštumos koduojamos keturių juostų statinės lentelės rANS koduotuvu
@@ -188,6 +187,7 @@ Nuoseklus aprašas, Rust aprašas kitiems varikliams ir trikčių šalinimo lent
    lyginamas su viso failo BLAKE3 maiša. Išsamiau: [docs/format.md](../format.md).
 
 <a id="benchmarks"></a>
+
 ## Našumo testai
 
 Sutaupymas priklauso nuo turinio. Tipiniai rezultatai be nuostolių pagal dtype: BF16 svoriai sutaupo
@@ -198,6 +198,7 @@ apie 29%. Metodas, pastabos ir atkūrimo komandos:
 [docs/benchmarks.md](../benchmarks.md).
 
 <a id="safety-model"></a>
+
 ## Saugos modelis
 
 - Šaltiniai įkėlimo metu atidaromi tik skaitymui.
@@ -213,6 +214,7 @@ apie 29%. Metodas, pastabos ir atkūrimo komandos:
 - Nėra prieigos prie tinklo ir nieko automatiškai nesisiunčia.
 
 <a id="documentation"></a>
+
 ## Dokumentacija
 
 | Dokumentas | Turinys |
@@ -225,6 +227,7 @@ apie 29%. Metodas, pastabos ir atkūrimo komandos:
 | [docs/languages.md](../languages.md) | vertimai |
 
 <a id="contributing"></a>
+
 ## Prisidėjimas
 
 Pranešimai apie klaidas (issues) ir sujungimo užklausos (pull requests) laukiami. Pakeitimus laikykite mažus ir
@@ -233,6 +236,7 @@ tikslingus, pridėkite testus, naudojančius tik sintetinius duomenis, ir įsiti
 į testus, pranešimus apie klaidas ar sujungimo užklausas.
 
 <a id="license"></a>
+
 ## Licencija
 
 Dviguba licencija: AGPL-3.0-only arba komercinė licencija (žr.

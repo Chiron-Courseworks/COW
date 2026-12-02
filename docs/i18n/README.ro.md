@@ -1,13 +1,4 @@
-<div align="center">
-<pre>
- ██████╗ ██████╗ ██╗    ██╗
-██╔════╝██╔═══██╗██║    ██║
-██║     ██║   ██║██║ █╗ ██║
-██║     ██║   ██║██║███╗██║
-╚██████╗╚██████╔╝╚███╔███╔╝
- ╚═════╝ ╚═════╝  ╚══╝╚══╝ 
-</pre>
-</div>
+<p align="center"><img src="../assets/cow-banner.svg" alt="COW" width="318"></p>
 
 <div align="center">
 
@@ -26,6 +17,7 @@
 </div>
 
 <a id="introduction"></a>
+
 ## Introducere
 
 Fișierele cu ponderi de model sunt mari, iar o mașină care păstrează mai multe checkpoint-uri,
@@ -49,6 +41,7 @@ bibliotecă Rust și un instrument de linie de comandă, `cowctl`, care stocheaz
   copie decomprimată.
 
 <a id="highlights"></a>
+
 ## Repere
 
 - Deduplicare exactă a tensorilor identici între fișiere, checkpoint-uri și modele.
@@ -65,6 +58,7 @@ bibliotecă Rust și un instrument de linie de comandă, `cowctl`, care stocheaz
   streaming.
 
 <a id="quick-start"></a>
+
 ## Pornire rapidă
 
 ```bash
@@ -93,12 +87,13 @@ originalele după ce sunteți mulțumiți de depozit sau folosiți `tree-release
 extrasă pentru a o elimina din nou, după ce a fost verificată față de depozit.
 
 <a id="install"></a>
+
 ## Instalare
 
 Necesită un toolchain Rust stabil.
 
 ```bash
-git clone <repository-url> cow && cd cow
+git clone https://github.com/mdmurphy822/COW cow && cd cow
 cargo build --release                     # target/release/cowctl
 cargo install --path crates/cow --bin cowctl
 ```
@@ -115,6 +110,7 @@ pip install ./python
 Consultați [Direct pe GPU](../direct-to-gpu.md) pentru instalarea pluginului fără pip.
 
 <a id="command-line"></a>
+
 ## Linia de comandă
 
 `cowctl <store-dir> <command> <args...>`
@@ -136,6 +132,7 @@ Coduri de ieșire: 0 succes, 1 eroare, 3 refuzat, 4 nestocat. Referință comple
 [docs/cli.md](../cli.md).
 
 <a id="library"></a>
+
 ## Bibliotecă
 
 ```rust
@@ -156,6 +153,7 @@ singur fișier, echivalentele pentru arbori întregi, streaming verificat (`stre
 [docs/library.md](../library.md).
 
 <a id="direct-to-gpu"></a>
+
 ## Direct pe GPU
 
 Un motor de inferență citește de obicei fișierele de ponderi de pe disc, ceea ce înseamnă că
@@ -164,7 +162,7 @@ schimb să transmită în flux octeții verificați ai fiecărui fișier, în or
 tensor pe rând, către orice componentă care îi încarcă pe dispozitiv. Nimic nu este extras,
 discul nu este folosit de două ori, iar pornirea la rece nu așteaptă un pas de despachetare.
 
-Depozitul include un plugin vLLM care face acest lucru:
+Repozitoriul include un plugin vLLM care face acest lucru:
 
 ```bash
 vllm serve /path/to/model_dir --load-format cow \
@@ -175,14 +173,15 @@ Rețeta pas cu pas, rețeta Rust pentru alte motoare și un tabel de depanare se
 [docs/direct-to-gpu.md](../direct-to-gpu.md).
 
 <a id="how-it-works"></a>
+
 ## Cum funcționează
 
 1. **Segmentare.** Un fișier safetensors este împărțit în antet, fiecare tensor și orice
    octeți de umplutură sau finali. Tensorii mai mari de 16 MiB sunt tăiați în bucăți la
    limitele rândurilor. Un fișier care nu este safetensors este un singur segment netipizat.
 2. **Deduplicare exactă.** Fiecare segment este hash-uit cu BLAKE3. Un segment deja prezent în
-   depozit (aceiași octeți, același dtype) nu este scris din nou, între fișiere și între
-   arbori.
+   depozit (aceiași octeți, același dtype) este scris o singură dată, chiar dacă apare în mai
+   multe fișiere sau arbori.
 3. **Separare pe planuri.** Dtype-urile multi-octet sunt împărțite în planuri de octeți, astfel
    încât câmpurile cu entropie scăzută (exponenții BF16 și F32) să fie separate de biții
    zgomotoși ai mantisei.
@@ -196,6 +195,7 @@ Rețeta pas cu pas, rețeta Rust pentru alte motoare și un tabel de depanare se
    Detalii: [docs/format.md](../format.md).
 
 <a id="benchmarks"></a>
+
 ## Benchmark-uri
 
 Economiile depind de conținut. Rezultate tipice fără pierderi, pe dtype: ponderile BF16
@@ -206,6 +206,7 @@ mai multor checkpoint-uri sunt stocați o singură dată. O colecție mixtă de 
 precizări și comenzi de reproducere: [docs/benchmarks.md](../benchmarks.md).
 
 <a id="safety-model"></a>
+
 ## Model de siguranță
 
 - Sursele sunt deschise doar pentru citire în timpul ingestiei.
@@ -219,9 +220,10 @@ precizări și comenzi de reproducere: [docs/benchmarks.md](../benchmarks.md).
   fifo-urile sunt respinse.
 - Fluxurile sunt valide numai dacă apelul returnează succes. Un consumator trebuie să arunce
   tot ce a primit atunci când fluxul raportează o eroare.
-- Nu există acces la rețea și nicio descărcare automată a vreunui lucru.
+- Nu există acces la rețea și nicio descărcare automată de orice fel.
 
 <a id="documentation"></a>
+
 ## Documentație
 
 | Document | Conținut |
@@ -234,6 +236,7 @@ precizări și comenzi de reproducere: [docs/benchmarks.md](../benchmarks.md).
 | [docs/languages.md](../languages.md) | traduceri |
 
 <a id="contributing"></a>
+
 ## Contribuții
 
 Issue-urile și pull request-urile sunt binevenite. Păstrați modificările mici și concentrate,
@@ -242,6 +245,7 @@ adăugați teste care folosesc exclusiv date sintetice și asigurați-vă că `c
 teste, issue-uri sau pull request-uri.
 
 <a id="license"></a>
+
 ## Licență
 
 Licență duală: AGPL-3.0-only sau o licență comercială (consultați

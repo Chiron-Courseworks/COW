@@ -1,13 +1,4 @@
-<div align="center">
-<pre>
- ██████╗ ██████╗ ██╗    ██╗
-██╔════╝██╔═══██╗██║    ██║
-██║     ██║   ██║██║ █╗ ██║
-██║     ██║   ██║██║███╗██║
-╚██████╗╚██████╔╝╚███╔███╔╝
- ╚═════╝ ╚═════╝  ╚══╝╚══╝ 
-</pre>
-</div>
+<p align="center"><img src="../assets/cow-banner.svg" alt="COW" width="318"></p>
 
 <div align="center">
 
@@ -33,7 +24,7 @@ Los archivos de pesos de modelos son grandes, y una máquina que guarda varios c
 
 - **Sin pérdida.** Cada archivo restaurado desde el almacén es idéntico al archivo que se ingresó. El hash BLAKE3 del archivo completo se registra al ingresarlo y se verifica en cada restauración y en cada flujo.
 - **Solo local.** Un almacén es un directorio de archivos normales. COW no abre conexiones de red ni descarga nada.
-- **Falla cerrando.** Un blob faltante, un segmento corrupto, una suma de verificación incorrecta o un hash que no coincide son un error, nunca una sustitución silenciosa. Una restauración escribe en un archivo o directorio temporal y lo renombra a su destino solo después de la verificación.
+- **Falla en modo cerrado.** Un blob faltante, un segmento corrupto, una suma de verificación incorrecta o un hash que no coincide son un error, nunca una sustitución silenciosa. Una restauración escribe en un archivo o directorio temporal y lo renombra a su destino solo después de la verificación.
 - **No se necesita una copia extraída.** Los mismos bytes verificados pueden transmitirse a un consumidor (`cowctl tree-cat`, o la API de streaming de Rust) para que un motor de inferencia cargue los pesos directamente en la memoria de la GPU sin escribir antes una copia descomprimida en el disco.
 
 <a id="highlights"></a>
@@ -83,7 +74,7 @@ El ingreso solo lee el origen; nunca lo modifica ni lo elimina. Borra los origin
 Requiere una cadena de herramientas de Rust estable.
 
 ```bash
-git clone <repository-url> cow && cd cow
+git clone https://github.com/mdmurphy822/COW cow && cd cow
 cargo build --release                     # target/release/cowctl
 cargo install --path crates/cow --bin cowctl
 ```
@@ -157,7 +148,7 @@ La receta paso a paso, la receta en Rust para otros motores y una tabla de soluc
 ## Cómo funciona
 
 1. **Segmentación.** Un archivo safetensors se divide en su encabezado, cada tensor y cualquier relleno o byte final. Los tensores de más de 16 MiB se cortan en fragmentos en los límites de fila. Un archivo que no es safetensors es un único segmento sin tipo.
-2. **Deduplicación exacta.** Cada segmento se calcula con hash BLAKE3. Un segmento que ya está en el almacén (mismos bytes, mismo dtype) no se vuelve a escribir, ni entre archivos ni entre árboles.
+2. **Deduplicación exacta.** Se calcula el hash BLAKE3 de cada segmento. Un segmento que ya está en el almacén (mismos bytes, mismo dtype) se escribe una sola vez, incluso cuando aparece en varios archivos o árboles.
 3. **División en planos.** Los dtypes multibyte se dividen en planos de bytes para separar los campos de baja entropía (los exponentes de BF16 y F32) de los bits ruidosos de la mantisa.
 4. **Codificación entrópica.** Los planos se codifican con un codificador rANS de tabla estática de cuatro carriles o se conservan como bytes almacenados. Las matrices BF16 usan un modelo de contexto: el plano de exponentes se codifica por intervalo de escala de fila, y el plano de signo y mantisa, por valor de exponente.
 5. **Verificación.** Los blobs llevan una suma de verificación, los manifiestos llevan una suma de verificación, cada segmento decodificado se compara con su hash registrado y cada archivo restaurado o transmitido se compara con su hash BLAKE3 del archivo completo. Detalles: [docs/format.md](../format.md).
