@@ -194,4 +194,4 @@ Issue とプルリクエストを歓迎します。変更は小さく焦点を�
 
 ## ライセンス
 
-AGPL-3.0-only または商用ライセンスのデュアルライセンスです([LICENSE](../../LICENSE) と [COMMERCIAL-LICENSE.md](../../COMMERCIAL-LICENSE.md) を参照)。Copyright 2026 Matthew D. Murphy。商用ライセンスは Chiron Courseworks (https://chironcourseworks.com) を通じて発行されます。
+AGPL-3.0-only または商用ライセンスのデュアルライセンスです([LICENSE](../../LICENSE) と [COMMERCIAL-LICENSE.md](../../COMMERCIAL-LICENSE.md) を参照)。Copyright 2026 Chiron Courseworks LLC。商用ライセンスは Chiron Courseworks (https://chironcourseworks.com) を通じて発行されます。

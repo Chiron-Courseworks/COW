@@ -244,5 +244,5 @@ ağırlıkları ya da özel veriler eklemeyin.
 
 AGPL-3.0-only veya ticari lisans olmak üzere çifte lisanslıdır (bkz.
 [LICENSE](../../LICENSE) ve [COMMERCIAL-LICENSE.md](../../COMMERCIAL-LICENSE.md)).
-Copyright 2026 Matthew D. Murphy. Ticari lisanslar
+Copyright 2026 Chiron Courseworks LLC. Ticari lisanslar
 Chiron Courseworks (https://chironcourseworks.com) aracılığıyla verilir.

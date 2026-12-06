@@ -245,5 +245,5 @@ Issues и pull request приветствуются. Делайте измене
 
 Двойное лицензирование: AGPL-3.0-only или коммерческая лицензия (см.
 [LICENSE](../../LICENSE) и [COMMERCIAL-LICENSE.md](../../COMMERCIAL-LICENSE.md)).
-Copyright 2026 Matthew D. Murphy. Коммерческие лицензии выдаются через
+Copyright 2026 Chiron Courseworks LLC. Коммерческие лицензии выдаются через
 Chiron Courseworks (https://chironcourseworks.com).

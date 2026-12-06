@@ -245,5 +245,5 @@ passam. Não inclua pesos de modelos reais nem dados privados em testes, issues 
 
 Sob dupla licença: AGPL-3.0-only ou uma licença comercial (consulte
 [LICENSE](../../LICENSE) e [COMMERCIAL-LICENSE.md](../../COMMERCIAL-LICENSE.md)).
-Copyright 2026 Matthew D. Murphy. As licenças comerciais são emitidas através da
+Copyright 2026 Chiron Courseworks LLC. As licenças comerciais são emitidas através da
 Chiron Courseworks (https://chironcourseworks.com).

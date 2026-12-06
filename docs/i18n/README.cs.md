@@ -240,5 +240,5 @@ projdou. Do testů, issues ani pull requestů nezahrnujte skutečné váhy model
 
 Dvojí licence: AGPL-3.0-only nebo komerční licence (viz
 [LICENSE](../../LICENSE) a [COMMERCIAL-LICENSE.md](../../COMMERCIAL-LICENSE.md)).
-Copyright 2026 Matthew D. Murphy. Komerční licence vydává
+Copyright 2026 Chiron Courseworks LLC. Komerční licence vydává
 Chiron Courseworks (https://chironcourseworks.com).

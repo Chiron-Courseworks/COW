@@ -243,5 +243,5 @@ requests.
 
 Dobbeltlisensiert under AGPL-3.0-only eller en kommersiell lisens (se
 [LICENSE](../../LICENSE) og [COMMERCIAL-LICENSE.md](../../COMMERCIAL-LICENSE.md)).
-Copyright 2026 Matthew D. Murphy. Kommersielle lisenser utstedes gjennom
+Copyright 2026 Chiron Courseworks LLC. Kommersielle lisenser utstedes gjennom
 Chiron Courseworks (https://chironcourseworks.com).

@@ -194,4 +194,4 @@ Issue ও pull request স্বাগত। পরিবর্তন ছোট 
 
 ## লাইসেন্স
 
-AGPL-3.0-only অথবা একটি বাণিজ্যিক লাইসেন্সের অধীনে দ্বৈত-লাইসেন্সপ্রাপ্ত ([LICENSE](../../LICENSE) ও [COMMERCIAL-LICENSE.md](../../COMMERCIAL-LICENSE.md) দেখুন)। Copyright 2026 Matthew D. Murphy। বাণিজ্যিক লাইসেন্স Chiron Courseworks (https://chironcourseworks.com)-এর মাধ্যমে প্রদান করা হয়।
+AGPL-3.0-only অথবা একটি বাণিজ্যিক লাইসেন্সের অধীনে দ্বৈত-লাইসেন্সপ্রাপ্ত ([LICENSE](../../LICENSE) ও [COMMERCIAL-LICENSE.md](../../COMMERCIAL-LICENSE.md) দেখুন)। Copyright 2026 Chiron Courseworks LLC। বাণিজ্যিক লাইসেন্স Chiron Courseworks (https://chironcourseworks.com)-এর মাধ্যমে প্রদান করা হয়।

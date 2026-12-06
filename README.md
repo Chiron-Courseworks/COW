@@ -213,5 +213,5 @@ Do not include real model weights or private data in tests, issues or pull reque
 
 Dual-licensed under AGPL-3.0-only or a commercial license (see
 [LICENSE](LICENSE) and [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md)).
-Copyright 2026 Matthew D. Murphy. Commercial licenses are issued through
+Copyright 2026 Chiron Courseworks LLC. Commercial licenses are issued through
 Chiron Courseworks (https://chironcourseworks.com).

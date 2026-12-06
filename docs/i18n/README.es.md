@@ -194,4 +194,4 @@ Los issues y las pull requests son bienvenidos. Mantén los cambios pequeños y 
 
 ## Licencia
 
-Doble licencia: AGPL-3.0-only o una licencia comercial (consulta [LICENSE](../../LICENSE) y [COMMERCIAL-LICENSE.md](../../COMMERCIAL-LICENSE.md)). Copyright 2026 Matthew D. Murphy. Las licencias comerciales se emiten a través de Chiron Courseworks (https://chironcourseworks.com).
+Doble licencia: AGPL-3.0-only o una licencia comercial (consulta [LICENSE](../../LICENSE) y [COMMERCIAL-LICENSE.md](../../COMMERCIAL-LICENSE.md)). Copyright 2026 Chiron Courseworks LLC. Las licencias comerciales se emiten a través de Chiron Courseworks (https://chironcourseworks.com).

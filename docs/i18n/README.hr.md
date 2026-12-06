@@ -240,5 +240,5 @@ ili pull requestove.
 
 Dvojno licencirano pod AGPL-3.0-only ili komercijalnom licencom (pogledajte
 [LICENSE](../../LICENSE) i [COMMERCIAL-LICENSE.md](../../COMMERCIAL-LICENSE.md)).
-Copyright 2026 Matthew D. Murphy. Komercijalne licence izdaju se putem
+Copyright 2026 Chiron Courseworks LLC. Komercijalne licence izdaju se putem
 Chiron Courseworks (https://chironcourseworks.com).

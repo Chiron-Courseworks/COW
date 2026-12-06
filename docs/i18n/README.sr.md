@@ -243,5 +243,5 @@ Issues и pull request-ови су добродошли. Држите измен
 
 Двојна лиценца: AGPL-3.0-only или комерцијална лиценца (погледајте
 [LICENSE](../../LICENSE) и [COMMERCIAL-LICENSE.md](../../COMMERCIAL-LICENSE.md)).
-Copyright 2026 Matthew D. Murphy. Комерцијалне лиценце издаје
+Copyright 2026 Chiron Courseworks LLC. Комерцијалне лиценце издаје
 Chiron Courseworks (https://chironcourseworks.com).

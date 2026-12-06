@@ -241,5 +241,5 @@ issue-та или pull request-и.
 
 Двоен лиценз: AGPL-3.0-only или търговски лиценз (вижте
 [LICENSE](../../LICENSE) и [COMMERCIAL-LICENSE.md](../../COMMERCIAL-LICENSE.md)).
-Copyright 2026 Matthew D. Murphy. Търговските лицензи се издават чрез
+Copyright 2026 Chiron Courseworks LLC. Търговските лицензи се издават чрез
 Chiron Courseworks (https://chironcourseworks.com).

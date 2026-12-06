@@ -247,5 +247,5 @@ Non includere pesi di modelli reali o dati privati in test, issue o pull request
 
 Doppia licenza: AGPL-3.0-only oppure una licenza commerciale (vedi
 [LICENSE](../../LICENSE) e [COMMERCIAL-LICENSE.md](../../COMMERCIAL-LICENSE.md)).
-Copyright 2026 Matthew D. Murphy. Le licenze commerciali sono rilasciate tramite
+Copyright 2026 Chiron Courseworks LLC. Le licenze commerciali sono rilasciate tramite
 Chiron Courseworks (https://chironcourseworks.com).

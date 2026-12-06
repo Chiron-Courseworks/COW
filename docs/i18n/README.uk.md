@@ -246,5 +246,5 @@ issues або pull request.
 
 Подвійне ліцензування: AGPL-3.0-only або комерційна ліцензія (див.
 [LICENSE](../../LICENSE) і [COMMERCIAL-LICENSE.md](../../COMMERCIAL-LICENSE.md)).
-Copyright 2026 Matthew D. Murphy. Комерційні ліцензії видаються через
+Copyright 2026 Chiron Courseworks LLC. Комерційні ліцензії видаються через
 Chiron Courseworks (https://chironcourseworks.com).

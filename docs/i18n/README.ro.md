@@ -250,5 +250,5 @@ teste, issue-uri sau pull request-uri.
 
 Licență duală: AGPL-3.0-only sau o licență comercială (consultați
 [LICENSE](../../LICENSE) și [COMMERCIAL-LICENSE.md](../../COMMERCIAL-LICENSE.md)).
-Copyright 2026 Matthew D. Murphy. Licențele comerciale sunt emise prin
+Copyright 2026 Chiron Courseworks LLC. Licențele comerciale sunt emise prin
 Chiron Courseworks (https://chironcourseworks.com).

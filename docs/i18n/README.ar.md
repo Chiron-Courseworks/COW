@@ -194,4 +194,4 @@ vllm serve /path/to/model_dir --load-format cow \
 
 ## الترخيص
 
-مرخَّص بترخيص مزدوج: AGPL-3.0-only أو ترخيص تجاري (راجع [LICENSE](../../LICENSE) و[COMMERCIAL-LICENSE.md](../../COMMERCIAL-LICENSE.md)). حقوق النشر 2026 Matthew D. Murphy. تُصدَر التراخيص التجارية عبر Chiron Courseworks (https://chironcourseworks.com).
+مرخَّص بترخيص مزدوج: AGPL-3.0-only أو ترخيص تجاري (راجع [LICENSE](../../LICENSE) و[COMMERCIAL-LICENSE.md](../../COMMERCIAL-LICENSE.md)). حقوق النشر 2026 Chiron Courseworks LLC. تُصدَر التراخيص التجارية عبر Chiron Courseworks (https://chironcourseworks.com).

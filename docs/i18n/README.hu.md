@@ -241,5 +241,5 @@ adatokat tesztekbe, hibajelentésekbe vagy pull requestekbe.
 
 Kettős licenc: AGPL-3.0-only vagy kereskedelmi licenc (lásd:
 [LICENSE](../../LICENSE) és [COMMERCIAL-LICENSE.md](../../COMMERCIAL-LICENSE.md)).
-Copyright 2026 Matthew D. Murphy. A kereskedelmi licenceket a
+Copyright 2026 Chiron Courseworks LLC. A kereskedelmi licenceket a
 Chiron Courseworks állítja ki (https://chironcourseworks.com).

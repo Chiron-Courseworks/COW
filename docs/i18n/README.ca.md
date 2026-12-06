@@ -251,5 +251,5 @@ issues o pull requests.
 
 Doble llicència: AGPL-3.0-only o una llicència comercial (vegeu
 [LICENSE](../../LICENSE) i [COMMERCIAL-LICENSE.md](../../COMMERCIAL-LICENSE.md)).
-Copyright 2026 Matthew D. Murphy. Les llicències comercials s'emeten a través de
+Copyright 2026 Chiron Courseworks LLC. Les llicències comercials s'emeten a través de
 Chiron Courseworks (https://chironcourseworks.com).

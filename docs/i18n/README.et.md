@@ -244,5 +244,5 @@ testidesse, probleemiraportitesse ega tõmbepäringutesse.
 
 Kahe litsentsiga: AGPL-3.0-only või kommertslitsents (vt
 [LICENSE](../../LICENSE) ja [COMMERCIAL-LICENSE.md](../../COMMERCIAL-LICENSE.md)).
-Copyright 2026 Matthew D. Murphy. Kommertslitsentsid väljastab
+Copyright 2026 Chiron Courseworks LLC. Kommertslitsentsid väljastab
 Chiron Courseworks (https://chironcourseworks.com).

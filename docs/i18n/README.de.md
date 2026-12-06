@@ -246,5 +246,5 @@ oder privaten Daten in Tests, Issues oder Pull Requests ein.
 
 Doppelt lizenziert unter AGPL-3.0-only oder einer kommerziellen Lizenz (siehe
 [LICENSE](../../LICENSE) und [COMMERCIAL-LICENSE.md](../../COMMERCIAL-LICENSE.md)).
-Copyright 2026 Matthew D. Murphy. Kommerzielle Lizenzen werden über
+Copyright 2026 Chiron Courseworks LLC. Kommerzielle Lizenzen werden über
 Chiron Courseworks (https://chironcourseworks.com) vergeben.

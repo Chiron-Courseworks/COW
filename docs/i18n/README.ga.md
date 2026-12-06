@@ -242,5 +242,5 @@ isteach i dtástálacha, fadhbanna ná iarratais tarraingthe.
 
 Dé-cheadúnaithe faoi AGPL-3.0-only nó faoi cheadúnas tráchtála (féach
 [LICENSE](../../LICENSE) agus [COMMERCIAL-LICENSE.md](../../COMMERCIAL-LICENSE.md)).
-Copyright 2026 Matthew D. Murphy. Eisítear ceadúnais thráchtála trí
+Copyright 2026 Chiron Courseworks LLC. Eisítear ceadúnais thráchtála trí
 Chiron Courseworks (https://chironcourseworks.com).

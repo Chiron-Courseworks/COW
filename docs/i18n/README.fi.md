@@ -244,5 +244,5 @@ testeihin, ongelmailmoituksiin tai vetopyyntöihin.
 
 Kaksoislisensoitu: AGPL-3.0-only tai kaupallinen lisenssi (katso
 [LICENSE](../../LICENSE) ja [COMMERCIAL-LICENSE.md](../../COMMERCIAL-LICENSE.md)).
-Copyright 2026 Matthew D. Murphy. Kaupalliset lisenssit myöntää
+Copyright 2026 Chiron Courseworks LLC. Kaupalliset lisenssit myöntää
 Chiron Courseworks (https://chironcourseworks.com).

@@ -239,5 +239,5 @@ testos, problēmu pieteikumos vai izmaiņu pieprasījumos.
 
 Divējāda licence: AGPL-3.0-only vai komerciāla licence (skatiet
 [LICENSE](../../LICENSE) un [COMMERCIAL-LICENSE.md](../../COMMERCIAL-LICENSE.md)).
-Copyright 2026 Matthew D. Murphy. Komerciālās licences izsniedz
+Copyright 2026 Chiron Courseworks LLC. Komerciālās licences izsniedz
 Chiron Courseworks (https://chironcourseworks.com).

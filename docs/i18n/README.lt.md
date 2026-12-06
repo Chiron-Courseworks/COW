@@ -241,5 +241,5 @@ tikslingus, pridėkite testus, naudojančius tik sintetinius duomenis, ir įsiti
 
 Dviguba licencija: AGPL-3.0-only arba komercinė licencija (žr.
 [LICENSE](../../LICENSE) ir [COMMERCIAL-LICENSE.md](../../COMMERCIAL-LICENSE.md)).
-Copyright 2026 Matthew D. Murphy. Komercines licencijas išduoda
+Copyright 2026 Chiron Courseworks LLC. Komercines licencijas išduoda
 Chiron Courseworks (https://chironcourseworks.com).

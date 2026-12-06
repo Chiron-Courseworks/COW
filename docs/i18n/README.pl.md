@@ -246,5 +246,5 @@ zgłoszeń ani pull requestów.
 
 Podwójne licencjonowanie: AGPL-3.0-only lub licencja komercyjna (zobacz
 [LICENSE](../../LICENSE) i [COMMERCIAL-LICENSE.md](../../COMMERCIAL-LICENSE.md)).
-Copyright 2026 Matthew D. Murphy. Licencje komercyjne są wydawane za pośrednictwem
+Copyright 2026 Chiron Courseworks LLC. Licencje komercyjne są wydawane za pośrednictwem
 Chiron Courseworks (https://chironcourseworks.com).

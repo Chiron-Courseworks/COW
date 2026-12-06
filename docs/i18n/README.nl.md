@@ -243,5 +243,5 @@ geen echte modelgewichten of privégegevens op in tests, issues of pull requests
 
 Dubbel gelicentieerd onder AGPL-3.0-only of een commerciële licentie (zie
 [LICENSE](../../LICENSE) en [COMMERCIAL-LICENSE.md](../../COMMERCIAL-LICENSE.md)).
-Copyright 2026 Matthew D. Murphy. Commerciële licenties worden verstrekt via
+Copyright 2026 Chiron Courseworks LLC. Commerciële licenties worden verstrekt via
 Chiron Courseworks (https://chironcourseworks.com).

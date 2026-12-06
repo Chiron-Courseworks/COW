@@ -244,5 +244,5 @@ tensors εξοικονόμησε περίπου 29% συνολικά. Μέθοδ
 
 Διπλή άδεια χρήσης: AGPL-3.0-only ή εμπορική άδεια (βλ.
 [LICENSE](../../LICENSE) και [COMMERCIAL-LICENSE.md](../../COMMERCIAL-LICENSE.md)).
-Copyright 2026 Matthew D. Murphy. Οι εμπορικές άδειες εκδίδονται μέσω της
+Copyright 2026 Chiron Courseworks LLC. Οι εμπορικές άδειες εκδίδονται μέσω της
 Chiron Courseworks (https://chironcourseworks.com).

@@ -245,5 +245,5 @@ privées dans les tests, les issues ou les pull requests.
 
 Double licence : AGPL-3.0-only ou licence commerciale (voir
 [LICENSE](../../LICENSE) et [COMMERCIAL-LICENSE.md](../../COMMERCIAL-LICENSE.md)).
-Copyright 2026 Matthew D. Murphy. Les licences commerciales sont délivrées par
+Copyright 2026 Chiron Courseworks LLC. Les licences commerciales sont délivrées par
 Chiron Courseworks (https://chironcourseworks.com).

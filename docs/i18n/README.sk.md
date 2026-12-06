@@ -242,5 +242,5 @@ súkromné dáta.
 
 Duálna licencia: AGPL-3.0-only alebo komerčná licencia (pozrite
 [LICENSE](../../LICENSE) a [COMMERCIAL-LICENSE.md](../../COMMERCIAL-LICENSE.md)).
-Copyright 2026 Matthew D. Murphy. Komerčné licencie vydáva
+Copyright 2026 Chiron Courseworks LLC. Komerčné licencie vydáva
 Chiron Courseworks (https://chironcourseworks.com).

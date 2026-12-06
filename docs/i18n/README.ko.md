@@ -194,4 +194,4 @@ vllm serve /path/to/model_dir --load-format cow \
 
 ## 라이선스
 
-AGPL-3.0-only 또는 상업용 라이선스의 이중 라이선스입니다([LICENSE](../../LICENSE) 및 [COMMERCIAL-LICENSE.md](../../COMMERCIAL-LICENSE.md) 참조). Copyright 2026 Matthew D. Murphy. 상업용 라이선스는 Chiron Courseworks (https://chironcourseworks.com)를 통해 발급됩니다.
+AGPL-3.0-only 또는 상업용 라이선스의 이중 라이선스입니다([LICENSE](../../LICENSE) 및 [COMMERCIAL-LICENSE.md](../../COMMERCIAL-LICENSE.md) 참조). Copyright 2026 Chiron Courseworks LLC. 상업용 라이선스는 Chiron Courseworks (https://chironcourseworks.com)를 통해 발급됩니다.

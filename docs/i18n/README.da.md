@@ -240,5 +240,5 @@ Medtag ikke rigtige modelvægte eller private data i tests, issues eller pull re
 
 Dobbeltlicenseret under AGPL-3.0-only eller en kommerciel licens (se
 [LICENSE](../../LICENSE) og [COMMERCIAL-LICENSE.md](../../COMMERCIAL-LICENSE.md)).
-Copyright 2026 Matthew D. Murphy. Kommercielle licenser udstedes gennem
+Copyright 2026 Chiron Courseworks LLC. Kommercielle licenser udstedes gennem
 Chiron Courseworks (https://chironcourseworks.com).

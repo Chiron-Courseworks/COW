@@ -194,4 +194,4 @@ vllm serve /path/to/model_dir --load-format cow \
 
 ## 许可证
 
-采用 AGPL-3.0-only 或商业许可证双重授权（参见 [LICENSE](../../LICENSE) 和 [COMMERCIAL-LICENSE.md](../../COMMERCIAL-LICENSE.md)）。版权所有 2026 Matthew D. Murphy。商业许可证通过 Chiron Courseworks (https://chironcourseworks.com) 颁发。
+采用 AGPL-3.0-only 或商业许可证双重授权（参见 [LICENSE](../../LICENSE) 和 [COMMERCIAL-LICENSE.md](../../COMMERCIAL-LICENSE.md)）。版权所有 2026 Chiron Courseworks LLC。商业许可证通过 Chiron Courseworks (https://chironcourseworks.com) 颁发。
