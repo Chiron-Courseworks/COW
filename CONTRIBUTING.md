@@ -26,8 +26,7 @@ All four must pass before a change is proposed.
 This project is licensed under AGPL-3.0-only (see `LICENSE`) and is also
 offered under a commercial license (see `COMMERCIAL-LICENSE.md`).
 
-By submitting a contribution you agree that it is accepted under
-AGPL-3.0-only, and you grant the project owner, Matthew D. Murphy, and Chiron
-Courseworks a perpetual, worldwide, non-exclusive, royalty-free right to also
-distribute your contribution under the project's commercial license. You
-confirm you have the right to make the contribution and to grant this right.
+Outside contributions are accepted only under a signed Contributor License
+Agreement (CLA) that grants the copyright holder the right to license the
+contribution under both AGPL-3.0-only and commercial terms. The CLA text is
+available from contact@chironcourseworks.com.
